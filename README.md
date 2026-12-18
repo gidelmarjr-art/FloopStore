@@ -16,7 +16,7 @@
 
 Comprar tênis pela internet costuma ser olhar fotos paradas. Na FloopStore, o tênis é o centro da página: ele gira, se aproxima e mostra cada lado antes da escolha do número.
 
-O projeto foi criado para portfólio, com 20 modelos da Nike em 3D, animações próprias e o caminho completo de uma loja, da vitrine até a sacola.
+O projeto foi criado para portfólio, com 25 modelos da Nike em 3D, animações próprias e o caminho completo de uma loja, da vitrine até a sacola.
 
 ## Favoritos da casa
 
@@ -83,6 +83,7 @@ No fim da página, um campo com o capim balançando ao vento convida a entrar na
 ## Funcionalidades
 
 - **Tênis em 3D:** uma única cena acompanha a navegação, então o modelo vai da vitrine à página dele sem corte.
+- **Escolha de cores:** o Dunk Low e o Air Jordan 1 trocam de cor na própria página, em 3D. Preço, textos, estoque e endereço acompanham, e cada cor tem o próprio link.
 - **Busca e filtros:** por modelo, uso, número, cor e preço. Os filtros ficam no endereço, e o link pode ser compartilhado.
 - **Guia de medidas:** o comprimento do pé em centímetros vira um número, com atalho para os tênis disponíveis nele.
 - **Sacola:** quantidade, total, parcelas e quanto falta para o frete grátis.
@@ -110,7 +111,7 @@ src/
 ├── features/
 │   ├── landing/        página inicial, com uma seção por arquivo em sections/
 │   ├── shop/           loja com filtros e o cartão de cada tênis
-│   ├── product/        página do tênis, escolha do número e giro com arraste
+│   ├── product/        página do tênis, escolha de cor e número, giro com arraste
 │   ├── bag/            sacola: botão, gaveta, estado e animação de entrada
 │   └── scene/          cena 3D que acompanha a navegação entre as páginas
 ├── components/         peças compartilhadas: preço, guia de medidas, condições

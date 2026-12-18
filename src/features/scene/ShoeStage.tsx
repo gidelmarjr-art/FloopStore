@@ -5,7 +5,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { MathUtils, type DirectionalLight, type Group, type PerspectiveCamera } from "three";
 import { products, type Product } from "@/data/products";
-import { ARC, motion, wrap } from "./motion";
+import { ARC, motion, TURN, wrap } from "./motion";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { CHAPTERS, ringSize, useStage } from "./store";
 import { SHOE_LENGTH, ShoeModel } from "./ShoeModel";
@@ -33,6 +33,9 @@ const POSES: Pose[] = [
   { yaw: -0.5, pitch: 0.16, wide: { x: -0.18, y: 0, size: 0.5 }, narrow: { x: 0, y: -0.2, size: 0.76 } },
 ];
 
+/** Troca de cor: o tênis dá uma volta, em segundos, e muda quando está girando mais rápido. */
+const COLOR_TURN = { duration: 0.9, swapAt: 0.18 };
+
 /** Lugar de um tênis no arco, a `d` posições do centro. */
 function arcPlace(d: number) {
   const far = Math.abs(d);
@@ -44,6 +47,17 @@ function arcPlace(d: number) {
     MathUtils.lerp(FRONT.yaw, SPINE_YAW, MathUtils.smoothstep(near, 0, 1)) +
     near * Math.atan2(x, DISTANCE - z);
   return { x, z, yaw };
+}
+
+const HEADER = 72;
+
+/** No celular, encolhe e sobe o tênis só o quanto precisar para caber entre o cabeçalho e o texto. */
+function fitAbove(text: HTMLElement | null, framing: Framing, width: number, height: number): Framing {
+  if (!text) return framing;
+  const length = Math.min(framing.size * width, (text.offsetTop - HEADER) * 1.15);
+  // Do centro do tênis até o fim da sombra vão 42% do comprimento.
+  const y = (text.offsetTop - length * 0.42) / height - 0.5;
+  return { x: framing.x, y: Math.min(framing.y, y), size: length / width };
 }
 
 function Rig() {
@@ -62,6 +76,8 @@ function Rig() {
     /** 0 = em arco, 1 = um tênis sozinho */
     solo: mode === "product" ? 1 : 0,
     mode,
+    /** Volta da troca de cor, de 0 a 1 */
+    turn: 1,
     /** Entrada de cada tênis depois de carregar, de 0 a 1 */
     grown: products.map(() => 0),
   });
@@ -104,8 +120,14 @@ function Rig() {
       const a = POSES[from];
       const b = POSES[from + 1];
       const wide = width >= 1024;
-      const fa = wide ? a.wide : a.narrow;
-      const fb = wide ? b.wide : b.narrow;
+      const { opening, buy } = motion.texts;
+      const framing = (i: number) => {
+        if (wide) return POSES[i].wide;
+        const text = i === 0 ? opening : i === CHAPTERS - 1 ? buy : null;
+        return fitAbove(text, POSES[i].narrow, width, height);
+      };
+      const fa = framing(from);
+      const fb = framing(from + 1);
       yaw = MathUtils.lerp(a.yaw, b.yaw, t);
       pitch = MathUtils.lerp(a.pitch, b.pitch, t);
       x = MathUtils.lerp(fa.x, fb.x, t) * width;
@@ -137,6 +159,17 @@ function Rig() {
     c.yaw = follow(c.yaw, yaw + motion.dragYaw, 7);
     c.pitch = follow(c.pitch, pitch + motion.dragPitch, 7);
 
+    c.turn = Math.min(1, c.turn + dt / COLOR_TURN.duration);
+    if (motion.swap !== null && loaded.has(products[motion.swap].id)) {
+      if (!reduced && c.turn === 1) c.turn = 0;
+      if (reduced || c.turn >= COLOR_TURN.swapAt) {
+        motion.at = motion.target = motion.swap;
+        c.grown[motion.swap] = 1;
+        motion.swap = null;
+      }
+    }
+    const spin = TURN * (1 - (1 - c.turn) ** 3);
+
     motion.at = follow(motion.at, motion.target, motion.dragging ? 18 : 7);
     if (mode === "favorites") setIndex(wrap(Math.round(motion.at), size));
 
@@ -167,7 +200,7 @@ function Rig() {
       const turned = arc.yaw + (c.yaw - FRONT.yaw) * center;
       slot.rotation.set(
         MathUtils.lerp(FRONT.pitch, c.pitch, center) * MathUtils.lerp(Math.max(center, 0.6), 1, c.solo),
-        MathUtils.lerp(turned, c.yaw + d * 2.4, c.solo) + (1 - c.grown[i]) * 1.6,
+        MathUtils.lerp(turned, c.yaw + spin + d * 2.4, c.solo) + (1 - c.grown[i]) * 1.6,
         0,
       );
       slot.scale.setScalar(scale);

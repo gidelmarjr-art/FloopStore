@@ -272,7 +272,11 @@ label:has(:focus-visible) {
   scroll-snap-align: start;
 }
 
-/* Cores do Dunk */
+/* Cores de um modelo */
+.swatch-row {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
 .swatch {
   border-radius: 1rem;
   opacity: 0.75;

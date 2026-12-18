@@ -6,6 +6,8 @@ export type Product = {
   category: string;
   /** Nome da cor, nos modelos que têm mais de uma */
   color?: string;
+  /** id do modelo original, nas cores que nasceram dele */
+  base?: string;
   summary: string;
   description: string;
   /** Valor ilustrativo */
@@ -66,6 +68,7 @@ const catalog: Product[] = [
     name: "Air Jordan 1 High",
     word: "Jordan",
     category: "Lifestyle",
+    color: "Vinho e branco",
     summary: "Vinho, branco e preto",
     description: "Cano alto com jeito de tênis guardado desde 1985.",
     price: 1399.9,
@@ -282,7 +285,7 @@ type Colorway = Pick<Product, "id" | "summary" | "description" | "price" | "grou
 };
 
 /** Outras cores do Dunk Low: a mesma forma 3D do modelo verde, com a pintura refeita. */
-const colorways: Colorway[] = [
+const dunkColors: Colorway[] = [
   {
     id: "dunkpreto",
     color: "Preto e branco",
@@ -445,17 +448,112 @@ const colorways: Colorway[] = [
   },
 ];
 
-const green = catalog.find(({ id }) => id === "dunkverde")!;
-catalog.push(
-  ...colorways.map((item) => ({
+/** Outras cores do Air Jordan 1, com a pintura refeita sobre a mesma forma 3D. */
+const jordanColors: Colorway[] = [
+  {
+    id: "jordanvermelho",
+    color: "Preto e vermelho",
+    summary: "Vermelho com painéis pretos",
+    description: "Preto por cima, vermelho por baixo. Forte sem precisar de mais nada.",
+    price: 1499.9,
+    ground: "#9fb7c4",
+    details: {
+      upper: {
+        title: "Vermelho na base",
+        text: "Painéis e swoosh pretos, com a asa do tornozelo em vermelho.",
+      },
+      inside: {
+        title: "Forro preto",
+        text: "Colarinho e cadarço escuros, com a etiqueta vermelha na língua.",
+      },
+      heel: { title: "Preto até o alto", text: "O calcanhar fecha em preto, sobre a entressola clara." },
+      sole: { title: "Sola vermelha", text: "Um círculo sob a ponta do pé e ranhuras no calcanhar." },
+    },
+  },
+  {
+    id: "jordanroyal",
+    color: "Azul-royal",
+    summary: "Branco com painéis azuis",
+    description: "O desenho de sempre, com azul no lugar do vinho.",
+    price: 1399.9,
+    ground: "#f3c35b",
+    details: {
+      upper: {
+        title: "Azul em volta",
+        text: "Painéis azuis contornam o couro branco, com o swoosh preto no meio.",
+      },
+      inside: { title: "Forro preto", text: "A etiqueta azul se destaca na ponta da língua." },
+      heel: { title: "Azul até o alto", text: "O calcanhar é de uma cor só, do colarinho à entressola." },
+      sole: { title: "Sola azul", text: "A mesma cor dos painéis, com um círculo sob a ponta do pé." },
+    },
+  },
+  {
+    id: "jordansombra",
+    color: "Preto e cinza",
+    summary: "Cinza com painéis pretos",
+    description: "Dois tons discretos, para usar com qualquer roupa.",
+    price: 1399.9,
+    ground: "#d98c6a",
+    details: {
+      upper: { title: "Cinza na base", text: "Painéis e swoosh pretos, com a asa do tornozelo em cinza." },
+      inside: { title: "Colarinho cinza", text: "O tom claro volta por dentro, atrás do cadarço preto." },
+      heel: { title: "Preto no calcanhar", text: "O cinza só aparece de novo no colarinho." },
+      sole: { title: "Sola cinza", text: "Mesmo tom da base, sob a entressola clara." },
+    },
+  },
+  {
+    id: "jordanverde",
+    color: "Verde-pinho",
+    summary: "Branco com painéis verde-escuros",
+    description: "Verde fechado no lugar do vinho, com o branco bem claro.",
+    price: 1399.9,
+    ground: "#e6b8c8",
+    details: {
+      upper: {
+        title: "Verde em volta",
+        text: "Painéis verde-escuros contornam o couro branco e o swoosh preto.",
+      },
+      inside: { title: "Forro preto", text: "A etiqueta verde aparece na ponta da língua." },
+      heel: { title: "Verde até o alto", text: "O calcanhar segue o tom dos painéis." },
+      sole: { title: "Sola verde", text: "A cor continua por baixo, depois da entressola clara." },
+    },
+  },
+  {
+    id: "jordanceu",
+    color: "Azul-claro",
+    summary: "Branco com painéis azul-claros",
+    description: "O mais leve da linha, sem nenhuma parte preta.",
+    price: 1499.9,
+    ground: "#f4a582",
+    details: {
+      upper: {
+        title: "Azul e branco",
+        text: "Painéis e swoosh na mesma cor, com a asa do tornozelo em branco.",
+      },
+      inside: { title: "Cadarço branco", text: "Forro e etiqueta seguem o azul dos painéis." },
+      heel: { title: "Azul até o alto", text: "O calcanhar é todo claro, do colarinho à entressola." },
+      sole: { title: "Sola azul-clara", text: "Um círculo sob a ponta do pé e ranhuras no calcanhar." },
+    },
+  },
+];
+
+/** Cada cor herda do modelo original a forma, o uso e o crédito. */
+const repaint = (baseId: string, name: string, colors: Colorway[]): Product[] => {
+  const { word, category, credit } = catalog.find(({ id }) => id === baseId)!;
+  return colors.map((item) => ({
     ...item,
-    name: `Nike Dunk Low ${item.color}`,
-    word: green.word,
-    category: green.category,
+    base: baseId,
+    name: `${name} ${item.color}`,
+    word,
+    category,
     model: `/models/${item.id}.glb`,
     image: `/images/renders/${item.id}.webp`,
-    credit: green.credit,
-  })),
+    credit,
+  }));
+};
+catalog.push(
+  ...repaint("dunkverde", "Nike Dunk Low", dunkColors),
+  ...repaint("jordan1", "Air Jordan 1 High", jordanColors),
 );
 
 export const favorites = catalog.filter((product) => product.favorite);
@@ -463,8 +561,21 @@ export const favorites = catalog.filter((product) => product.favorite);
 /** Todos os tênis, com os favoritos primeiro: assim o índice é o mesmo no arco e na loja. */
 export const products = [...favorites, ...catalog.filter((product) => !product.favorite)];
 
+const modelOf = ({ id, base }: Product) => base ?? id;
+
+export const sameModel = (a: Product, b: Product) => modelOf(a) === modelOf(b);
+
+/** Todas as cores do modelo, com a original em primeiro. */
+export const colorsOf = (product: Product) => products.filter((item) => sameModel(item, product));
+
+/** O próximo modelo da loja, pulando as outras cores do atual. */
+export function nextModel(product: Product) {
+  const models = products.filter(({ base }) => !base);
+  return models[(models.findIndex((item) => sameModel(item, product)) + 1) % models.length];
+}
+
 /** Cores do Dunk Low, com a que está no arco em primeiro. */
-export const dunks = products.filter((product) => product.color);
+export const dunks = products.filter((product) => modelOf(product) === "dunkverde");
 
 export const sizes = [37, 38, 39, 40, 41, 42, 43];
 

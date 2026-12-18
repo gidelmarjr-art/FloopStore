@@ -2,15 +2,18 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { formatPrice, products, type Product } from "@/data/products";
-import { releaseDrag } from "@/features/scene/motion";
+import { colorsOf, nextModel, products, type Product } from "@/data/products";
+import { motion, releaseDrag } from "@/features/scene/motion";
 import { prefersReducedMotion } from "@/lib/useReducedMotion";
 import { CHAPTERS, useStage } from "@/features/scene/store";
 import { BuyControls } from "./BuyControls";
+import { ColorPicker } from "./ColorPicker";
 import { DragArea } from "./DragArea";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { Price } from "@/components/Price";
 import { Word } from "@/components/Word";
 
 const DETAILS = ["upper", "inside", "heel", "sole"] as const;
@@ -24,18 +27,40 @@ const groundColor = (ground: string, tone: (typeof TONES)[number]) =>
     dark: `color-mix(in oklab, ${ground} 22%, #150a0c)`,
   })[tone];
 
-export function ProductView({ product }: { product: Product }) {
+/** `initial` é o tênis com que a página abriu; trocar de cor muda o endereço sem recarregar nada. */
+export function ProductView({ product: initial }: { product: Product }) {
+  const pathname = usePathname();
+  const colors = colorsOf(initial);
+  const product = colors.find(({ id }) => pathname === `/tenis/${id}`) ?? initial;
   const enter = useStage((state) => state.enter);
-  const ready = useStage((state) => state.loaded.has(product.id));
+  const ready = useStage((state) => colors.some(({ id }) => state.loaded.has(id)));
   const [chapter, setChapter] = useState(0);
   const opening = useRef<HTMLElement>(null);
   const buy = useRef<HTMLElement>(null);
+  const openingText = useRef<HTMLDivElement>(null);
+  const buyText = useRef<HTMLDivElement>(null);
 
   const index = products.findIndex((item) => item.id === product.id);
-  const next = products[(index + 1) % products.length];
+  const next = nextModel(product);
   const tone = TONES[chapter];
 
+  useEffect(() => {
+    motion.texts = { opening: openingText.current, buy: buyText.current };
+  }, []);
+
   useEffect(() => enter("product", index), [enter, index]);
+
+  useEffect(() => {
+    document.title = `${product.name} | FloopStore`;
+  }, [product.name]);
+
+  const picker = colors.length > 1 && (
+    <ColorPicker
+      colors={colors}
+      selected={product}
+      onSelect={({ id }) => window.history.replaceState(null, "", `/tenis/${id}`)}
+    />
+  );
 
   useEffect(() => {
     let last = -1;
@@ -78,7 +103,10 @@ export function ProductView({ product }: { product: Product }) {
               Carregando o modelo 3D
             </p>
           )}
-          <div className="rise pointer-events-none relative z-20 flex flex-col gap-5 px-5 pb-8 lg:flex-row lg:items-end lg:justify-between lg:px-8">
+          <div
+            ref={openingText}
+            className="rise pointer-events-none relative z-20 flex flex-col gap-5 px-5 pb-8 lg:flex-row lg:items-end lg:justify-between lg:px-8"
+          >
             <div className="max-w-sm">
               <h1 className="text-lg font-bold">{product.name}</h1>
               <p>
@@ -86,18 +114,23 @@ export function ProductView({ product }: { product: Product }) {
               </p>
               <p className="mt-1">{product.description}</p>
             </div>
-            <div className="flex items-center justify-between gap-4 lg:gap-6">
-              <p className="text-2xl font-bold tabular-nums">{formatPrice(product.price)}</p>
-              <a
-                href="#comprar"
-                className="press bg-ink rounded-full pointer-events-auto grid min-h-14 place-items-center px-5 text-lg font-bold whitespace-nowrap text-white lg:px-6"
-                onClick={(event) => {
-                  event.preventDefault();
-                  buy.current?.scrollIntoView({ behavior: prefersReducedMotion() ? "instant" : "smooth" });
-                }}
-              >
-                Escolher tamanho
-              </a>
+            <div className="flex min-w-0 flex-col gap-4 lg:w-[22rem]">
+              {picker}
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-xl font-bold min-[380px]:text-2xl">
+                  <Price value={product.price} />
+                </p>
+                <a
+                  href="#comprar"
+                  className="press bg-ink rounded-full pointer-events-auto grid min-h-14 place-items-center px-4 font-bold whitespace-nowrap text-white min-[380px]:px-5 min-[380px]:text-lg"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    buy.current?.scrollIntoView({ behavior: prefersReducedMotion() ? "instant" : "smooth" });
+                  }}
+                >
+                  Escolher tamanho
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -121,13 +154,16 @@ export function ProductView({ product }: { product: Product }) {
           id="comprar"
           className="pointer-events-none relative z-20 flex h-svh items-end px-5 pb-4 lg:items-center lg:justify-end lg:px-8 lg:pb-0"
         >
-          <div className="chapter w-full lg:w-[26rem]" data-active={chapter === CHAPTERS - 1}>
-            <h2 className="text-4xl leading-none font-extrabold tracking-tight lg:text-5xl">
-              {product.name}
+          <div ref={buyText} className="chapter w-full lg:w-[26rem]" data-active={chapter === CHAPTERS - 1}>
+            <h2 className="text-3xl leading-none min-[380px]:text-4xl font-extrabold tracking-tight lg:text-5xl">
+              {/* A cor já aparece logo abaixo, na escolha. */}
+              {picker ? product.name.replace(` ${product.color}`, "") : product.name}
             </h2>
-            <p className="mt-3 mb-5 text-2xl font-bold tabular-nums">{formatPrice(product.price)}</p>
+            <p className="mt-2 mb-5 text-2xl lg:mt-3 font-bold">
+              <Price value={product.price} />
+            </p>
             <div className="pointer-events-auto">
-              <BuyControls product={product} />
+              <BuyControls product={product}>{picker}</BuyControls>
             </div>
           </div>
         </section>

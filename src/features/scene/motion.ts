@@ -11,6 +11,8 @@ export const motion = {
   /** Posição no arco. Cresce sem limite: depois do último tênis volta o primeiro */
   at: 0,
   target: 0,
+  /** Outra cor do mesmo tênis, esperando o modelo carregar para entrar no lugar da atual */
+  swap: null as number | null,
   /** A pessoa está arrastando o arco */
   dragging: false,
   /** Giro que a pessoa somou arrastando, na página do tênis */
@@ -20,6 +22,8 @@ export const motion = {
   basePitch: 0,
   /** Área dos favoritos onde o tênis fica centralizado */
   anchor: null as HTMLElement | null,
+  /** Textos da abertura e da compra: no celular, o tênis fica acima deles */
+  texts: { opening: null as HTMLElement | null, buy: null as HTMLElement | null },
   /** Imagem do cartão da loja de onde o tênis parte até a página dele */
   origin: null as DOMRect | null,
   /** Centro do tênis na tela e tamanho de uma unidade da cena, em pixels */

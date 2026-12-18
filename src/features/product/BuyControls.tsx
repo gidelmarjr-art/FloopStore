@@ -1,21 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { pairsLeft } from "@/data/inventory";
 import { formatPrice, sizes, type Product } from "@/data/products";
 import { installment, pixPrice, terms } from "@/data/terms";
 import { flyToBag } from "@/features/bag/flyToBag";
 import { useBag } from "@/features/bag/store";
 
-export function BuyControls({ product }: { product: Product }) {
+/** `children` entra entre o preço e os tamanhos. */
+export function BuyControls({ product, children }: { product: Product; children?: ReactNode }) {
   const id = useId();
   const add = useBag((state) => state.add);
-  const [size, setSize] = useState<number | null>(null);
+  const [picked, setPicked] = useState<number | null>(null);
   const [error, setError] = useState(false);
   const [status, setStatus] = useState("");
 
   const left = (value: number) => pairsLeft(product.id, value);
+  // O número escolhido continua valendo ao trocar de cor, se a nova tiver esse número.
+  const size = picked !== null && left(picked) ? picked : null;
 
   const addToBag = () => {
     if (size === null) {
@@ -29,10 +32,11 @@ export function BuyControls({ product }: { product: Product }) {
 
   return (
     <div>
-      <p className="mb-4 -mt-3 tabular-nums">
+      <p className="mb-3 -mt-4 text-sm tabular-nums lg:mb-4 lg:-mt-3 lg:text-base">
         {terms.installments}x de {formatPrice(installment(product.price))} sem juros, ou{" "}
         <strong>{formatPrice(pixPrice(product.price))} no Pix</strong>
       </p>
+      {children && <div className="mb-1 lg:mb-3">{children}</div>}
       <fieldset aria-describedby={error ? `${id}-error` : undefined}>
         <legend className="mb-2 flex w-full items-center justify-between font-semibold">
           Tamanho
@@ -51,7 +55,7 @@ export function BuyControls({ product }: { product: Product }) {
                 aria-label={left(value) ? String(value) : `${value}, esgotado`}
                 checked={size === value}
                 onChange={() => {
-                  setSize(value);
+                  setPicked(value);
                   setError(false);
                 }}
               />

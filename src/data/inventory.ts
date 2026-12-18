@@ -22,6 +22,11 @@ const stock: Record<string, number[]> = {
   dunkprata: [2, 4, 4, 0, 5, 3, 1],
   dunkroyal: [5, 6, 7, 6, 4, 0, 2],
   dunkvinho: [0, 2, 1, 3, 4, 2, 0],
+  jordanvermelho: [0, 2, 3, 5, 4, 6, 1],
+  jordanroyal: [3, 4, 5, 4, 0, 3, 2],
+  jordansombra: [2, 0, 4, 6, 5, 4, 3],
+  jordanverde: [1, 3, 2, 4, 3, 0, 0],
+  jordanceu: [5, 6, 4, 0, 2, 1, 0],
 };
 
 export const pairsLeft = (id: string, size: number) => stock[id]?.[sizes.indexOf(size)] ?? 0;
@@ -62,6 +67,11 @@ const colors: Record<string, string[]> = {
   dunkprata: ["Preto", "Cinza"],
   dunkroyal: ["Azul", "Branco"],
   dunkvinho: ["Vermelho", "Laranja", "Preto"],
+  jordanvermelho: ["Vermelho", "Preto"],
+  jordanroyal: ["Azul", "Branco", "Preto"],
+  jordansombra: ["Cinza", "Preto"],
+  jordanverde: ["Verde", "Branco", "Preto"],
+  jordanceu: ["Azul", "Branco"],
 };
 
 export const colorsOf = (id: string) => colors[id] ?? [];

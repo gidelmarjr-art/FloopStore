@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { favorites, products } from "@/data/products";
+import { favorites, products, sameModel } from "@/data/products";
 import { motion, releaseDrag, wrap } from "./motion";
 
 /** Capítulos da página do tênis: abertura, quatro detalhes e compra. */
@@ -37,6 +37,18 @@ export const useStage = create<StageState>((set, get) => ({
     // Um tênis fora dos favoritos não tem lugar no arco.
     const next = index < size ? index : 0;
     const now = wrap(Math.round(motion.target), ringSize(previous));
+    motion.swap = null;
+    if (
+      previous === "product" &&
+      mode === "product" &&
+      next !== now &&
+      sameModel(products[next], products[now])
+    ) {
+      // Só a cor mudou: a atual fica em cena até a nova carregar, e a cena faz a troca.
+      motion.swap = next;
+      set({ index: next });
+      return;
+    }
     // O vizinho chega pelo lado dele; do último para o primeiro, continua em frente.
     const gap = wrap(next - now + size / 2, size) - size / 2;
     const offset = motion.at - motion.target;
