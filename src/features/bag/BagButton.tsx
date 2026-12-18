@@ -1,6 +1,6 @@
 "use client";
 
-import { useBag } from "@/store/bag";
+import { useBag } from "./store";
 
 export function BagButton() {
   const { items, setOpen } = useBag();

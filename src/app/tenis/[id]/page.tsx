@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ProductView } from "@/components/ProductView";
+import { ProductView } from "@/features/product/ProductView";
 import { products } from "@/data/products";
 
 const find = (id: string) => products.find((product) => product.id === id);

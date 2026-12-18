@@ -6,7 +6,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { colorsOf, pairsLeft, palette } from "@/data/inventory";
 import { products, sizes, type Product } from "@/data/products";
 import { pixPrice, terms } from "@/data/terms";
-import { useStage } from "@/store/stage";
+import { useStage } from "@/features/scene/store";
 import { ProductCard } from "./ProductCard";
 
 const normalize = (text: string) =>

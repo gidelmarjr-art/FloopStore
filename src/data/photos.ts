@@ -6,7 +6,14 @@ const price = (id: string) => formatPrice(products.find((product) => product.id 
 
 /** Foto em pé (4:5), quadrada ou deitada, sempre com 1200 px de altura. */
 function photo(file: string, width: number, id: string, title: string): Photo {
-  return { src: `/fotos/${file}.webp`, width, height: 1200, href: `/tenis/${id}`, title, note: price(id) };
+  return {
+    src: `/images/photos/${file}.webp`,
+    width,
+    height: 1200,
+    href: `/tenis/${id}`,
+    title,
+    note: price(id),
+  };
 }
 
 /** Fotos da abertura. A primeira fica no meio da tela quando a página abre. */
@@ -15,7 +22,7 @@ export const photos: Photo[] = [
   photo("rosa", 1200, "dunkrosa", "Dunk Low Rosa"),
   photo("trigo", 960, "dunktrigo", "Dunk Low Trigo"),
   {
-    src: "/fotos/fila.webp",
+    src: "/images/photos/fila.webp",
     width: 1680,
     height: 1200,
     href: "/#dunk",

@@ -4,14 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { formatPrice, products, type Product } from "@/data/products";
-import { releaseDrag } from "@/lib/motion";
+import { releaseDrag } from "@/features/scene/motion";
 import { prefersReducedMotion } from "@/lib/useReducedMotion";
-import { CHAPTERS, useStage } from "@/store/stage";
+import { CHAPTERS, useStage } from "@/features/scene/store";
 import { BuyControls } from "./BuyControls";
 import { DragArea } from "./DragArea";
-import { SiteFooter } from "./SiteFooter";
-import { SiteHeader } from "./SiteHeader";
-import { Word } from "./Word";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { Word } from "@/components/Word";
 
 const DETAILS = ["upper", "inside", "heel", "sole"] as const;
 

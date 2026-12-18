@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type PointerEvent } from "react";
-import { clamp, motion } from "@/lib/motion";
+import { clamp, motion } from "@/features/scene/motion";
 import { prefersReducedMotion } from "@/lib/useReducedMotion";
 
 /** Camada transparente sobre a cena: arrastar gira o tênis, e o scroll vertical continua livre. */

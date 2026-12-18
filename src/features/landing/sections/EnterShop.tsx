@@ -20,7 +20,9 @@ export function EnterShop() {
       ([entry]) => {
         if (!entry.isIntersecting) return node.pause();
         if (!node.src) {
-          node.src = window.matchMedia("(min-width: 48rem)").matches ? "/campo/largo.mp4" : "/campo/alto.mp4";
+          node.src = window.matchMedia("(min-width: 48rem)").matches
+            ? "/videos/field-wide.mp4"
+            : "/videos/field-tall.mp4";
           node.defaultPlaybackRate = node.playbackRate = 0.6;
         }
         node.play().catch(() => {});
@@ -34,10 +36,10 @@ export function EnterShop() {
   return (
     <section className="panel relative isolate mb-3 overflow-hidden bg-[#1a5dab] text-white">
       <picture>
-        <source media="(min-width: 48rem)" srcSet="/campo/largo.webp" />
+        <source media="(min-width: 48rem)" srcSet="/images/field/wide.webp" />
         {}
         <img
-          src="/campo/alto.webp"
+          src="/images/field/tall.webp"
           alt=""
           loading="lazy"
           className="absolute inset-0 -z-20 size-full object-cover object-[70%_100%]"

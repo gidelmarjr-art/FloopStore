@@ -1,6 +1,6 @@
 import gsap from "gsap";
-import { motion } from "./motion";
-import { prefersReducedMotion } from "./useReducedMotion";
+import { motion } from "@/features/scene/motion";
+import { prefersReducedMotion } from "@/lib/useReducedMotion";
 
 const WIDTH = 320;
 const HEIGHT = 240;

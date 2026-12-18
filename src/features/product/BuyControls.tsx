@@ -5,8 +5,8 @@ import { useId, useState } from "react";
 import { pairsLeft } from "@/data/inventory";
 import { formatPrice, sizes, type Product } from "@/data/products";
 import { installment, pixPrice, terms } from "@/data/terms";
-import { flyToBag } from "@/lib/flyToBag";
-import { useBag } from "@/store/bag";
+import { flyToBag } from "@/features/bag/flyToBag";
+import { useBag } from "@/features/bag/store";
 
 export function BuyControls({ product }: { product: Product }) {
   const id = useId();

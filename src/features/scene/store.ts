@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { favorites, products } from "@/data/products";
-import { motion, releaseDrag, wrap } from "@/lib/motion";
+import { motion, releaseDrag, wrap } from "./motion";
 
 /** Capítulos da página do tênis: abertura, quatro detalhes e compra. */
 export const CHAPTERS = 6;

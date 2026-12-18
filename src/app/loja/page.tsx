@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Shop, ShopFromUrl } from "@/components/Shop";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
+import { Shop, ShopFromUrl } from "@/features/shop/Shop";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SizeGuide } from "@/components/SizeGuide";
 import { Terms } from "@/components/Terms";
 import { products } from "@/data/products";

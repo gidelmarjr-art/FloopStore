@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { products, sizes } from "@/data/products";
 import { support } from "@/data/support";
 import { terms } from "@/data/terms";
-import { BagButton } from "./BagButton";
+import { BagButton } from "@/features/bag/BagButton";
 import { Logo } from "./Logo";
 
 const links = [

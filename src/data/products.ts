@@ -35,7 +35,7 @@ const catalog: Product[] = [
     price: 1299.9,
     favorite: true,
     model: "/models/dunksb.glb",
-    image: "/renders/dunksb.webp",
+    image: "/images/renders/dunksb.webp",
     ground: "#9dbb6d",
     details: {
       upper: {
@@ -71,7 +71,7 @@ const catalog: Product[] = [
     price: 1399.9,
     favorite: true,
     model: "/models/jordan1.glb",
-    image: "/renders/jordan1.webp",
+    image: "/images/renders/jordan1.webp",
     ground: "#e5695e",
     details: {
       upper: {
@@ -101,7 +101,7 @@ const catalog: Product[] = [
     price: 849.9,
     favorite: true,
     model: "/models/presto.glb",
-    image: "/renders/presto.webp",
+    image: "/images/renders/presto.webp",
     ground: "#f0c53c",
     details: {
       upper: { title: "Uma gaiola roxa", text: "A peça roxa segura o pé e guia o cadarço mesclado." },
@@ -128,7 +128,7 @@ const catalog: Product[] = [
     price: 1799.9,
     favorite: true,
     model: "/models/lebron9.glb",
-    image: "/renders/lebron9.webp",
+    image: "/images/renders/lebron9.webp",
     ground: "#54c1b5",
     details: {
       upper: { title: "Armadura cinza", text: "Painel lateral alto, swoosh branco e cadarço rosa." },
@@ -152,7 +152,7 @@ const catalog: Product[] = [
     price: 899.9,
     favorite: true,
     model: "/models/airforce.glb",
-    image: "/renders/airforce.webp",
+    image: "/images/renders/airforce.webp",
     ground: "#b3d743",
     details: {
       upper: {
@@ -183,7 +183,7 @@ const catalog: Product[] = [
     price: 999.9,
     favorite: true,
     model: "/models/dunkverde.glb",
-    image: "/renders/dunkverde.webp",
+    image: "/images/renders/dunkverde.webp",
     ground: "#f2943a",
     details: {
       upper: { title: "Swoosh laranja", text: "Marrom perfurado na biqueira e verde-claro em volta." },
@@ -210,7 +210,7 @@ const catalog: Product[] = [
     price: 1099.9,
     favorite: true,
     model: "/models/pegasustrail.glb",
-    image: "/renders/pegasustrail.webp",
+    image: "/images/renders/pegasustrail.webp",
     ground: "#8dabc8",
     details: {
       upper: { title: "Swoosh gigante", text: "O swoosh escuro atravessa a lateral azul-ardósia." },
@@ -234,7 +234,7 @@ const catalog: Product[] = [
     price: 799.9,
     favorite: true,
     model: "/models/pegasus36.glb",
-    image: "/renders/pegasus36.webp",
+    image: "/images/renders/pegasus36.webp",
     ground: "#f09a80",
     details: {
       upper: { title: "Malha mescla", text: "Fios claros e escuros em um cabedal só, com swoosh preto." },
@@ -261,7 +261,7 @@ const catalog: Product[] = [
     price: 1499.9,
     favorite: true,
     model: "/models/airmax95.glb",
-    image: "/renders/airmax95.webp",
+    image: "/images/renders/airmax95.webp",
     ground: "#dbb67c",
     details: {
       upper: { title: "Estampas em camadas", text: "Onça, zebra e pelo malhado empilhados na lateral." },
@@ -380,7 +380,7 @@ catalog.push(
     word: green.word,
     category: green.category,
     model: `/models/${item.id}.glb`,
-    image: `/renders/${item.id}.webp`,
+    image: `/images/renders/${item.id}.webp`,
     credit: green.credit,
   })),
 );

@@ -5,9 +5,9 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { MathUtils, type DirectionalLight, type Group, type PerspectiveCamera } from "three";
 import { products, type Product } from "@/data/products";
-import { ARC, motion, wrap } from "@/lib/motion";
+import { ARC, motion, wrap } from "./motion";
 import { useReducedMotion } from "@/lib/useReducedMotion";
-import { CHAPTERS, ringSize, useStage } from "@/store/stage";
+import { CHAPTERS, ringSize, useStage } from "./store";
 import { SHOE_LENGTH, ShoeModel } from "./ShoeModel";
 
 const FOV = 26;

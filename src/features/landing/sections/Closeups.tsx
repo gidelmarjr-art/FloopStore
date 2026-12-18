@@ -6,19 +6,19 @@ import { products } from "@/data/products";
 const closeups = [
   {
     id: "jordan1",
-    image: "/renders/detalhe-costura.webp",
+    image: "/images/renders/detalhe-costura.webp",
     title: "Costura",
     text: "Siga os pontos em volta do swoosh: eles têm o mesmo tamanho e a mesma distância.",
   },
   {
     id: "dunksb",
-    image: "/renders/detalhe-etiqueta.webp",
+    image: "/images/renders/detalhe-etiqueta.webp",
     title: "Etiqueta",
     text: "Olhe a língua por cima e leia o logo de perto.",
   },
   {
     id: "pegasustrail",
-    image: "/renders/detalhe-sola.webp",
+    image: "/images/renders/detalhe-sola.webp",
     title: "Sola",
     text: "Vire o tênis e veja o desenho da borracha, que muda em cada modelo.",
   },

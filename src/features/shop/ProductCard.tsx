@@ -6,7 +6,7 @@ import type { MouseEvent } from "react";
 import { sizesInStock } from "@/data/inventory";
 import { formatPrice, sizes, type Product } from "@/data/products";
 import { installment, pixPrice, terms } from "@/data/terms";
-import { motion } from "@/lib/motion";
+import { motion } from "@/features/scene/motion";
 
 /** Cartão de produto. O tênis 3D parte da imagem clicada e viaja até a página dele. */
 export function ProductCard({ product, eager = false }: { product: Product; eager?: boolean }) {

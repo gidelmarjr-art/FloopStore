@@ -4,11 +4,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { favorites } from "@/data/products";
-import { ARC, clamp, goBy, motion } from "@/lib/motion";
+import { ARC, clamp, goBy, motion } from "@/features/scene/motion";
 import { prefersReducedMotion } from "@/lib/useReducedMotion";
-import { useStage } from "@/store/stage";
-import { Price } from "./Price";
-import { Word } from "./Word";
+import { useStage } from "@/features/scene/store";
+import { Price } from "@/components/Price";
+import { Word } from "@/components/Word";
 
 function Arrow({ direction }: { direction: "left" | "right" }) {
   return (

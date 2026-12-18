@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { products } from "@/data/products";
 import { support } from "@/data/support";
 import { terms } from "@/data/terms";
 import { Logo } from "./Logo";
@@ -31,8 +30,6 @@ const groups = [
     ],
   },
 ];
-
-const credits = [...new Map(products.map(({ credit }) => [credit.url, credit])).values()];
 
 export function SiteFooter() {
   return (

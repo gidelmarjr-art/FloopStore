@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { products } from "@/data/products";
 import { prefersReducedMotion } from "@/lib/useReducedMotion";
-import { ProductCard } from "./ProductCard";
+import { ProductCard } from "@/features/shop/ProductCard";
 
 const LIMIT = 1000;
 const list = products.filter((product) => product.price <= LIMIT);

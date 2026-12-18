@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo } from "next/font/google";
-import { BagDrawer } from "@/components/BagDrawer";
-import { Stage } from "@/components/Stage";
+import { BagDrawer } from "@/features/bag/BagDrawer";
+import { Stage } from "@/features/scene/Stage";
 import "./globals.css";
 
 const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"] });

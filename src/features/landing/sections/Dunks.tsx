@@ -4,9 +4,9 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useRef, useState, type CSSProperties } from "react";
 import { dunks } from "@/data/products";
-import { motion } from "@/lib/motion";
-import { BuyControls } from "./BuyControls";
-import { Price } from "./Price";
+import { motion } from "@/features/scene/motion";
+import { BuyControls } from "@/features/product/BuyControls";
+import { Price } from "@/components/Price";
 
 /** Um modelo, várias cores: trocar a cor muda o ambiente, o preço e o que vai para a sacola. */
 export function Dunks() {

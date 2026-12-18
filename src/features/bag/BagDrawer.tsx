@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { Price } from "./Price";
+import { Price } from "@/components/Price";
 import { formatPrice, products } from "@/data/products";
 import { installment, terms } from "@/data/terms";
-import { useBag } from "@/store/bag";
+import { useBag } from "./store";
 
 export function BagDrawer() {
   const dialog = useRef<HTMLDialogElement>(null);
