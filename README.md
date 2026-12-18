@@ -16,7 +16,7 @@
 
 Comprar tênis pela internet costuma ser olhar fotos paradas. Na FloopStore, o tênis é o centro da página: ele gira, se aproxima e mostra cada lado antes da escolha do número.
 
-O projeto foi criado para portfólio, com 15 modelos da Nike em 3D, animações próprias e o caminho completo de uma loja, da vitrine até a sacola.
+O projeto foi criado para portfólio, com 20 modelos da Nike em 3D, animações próprias e o caminho completo de uma loja, da vitrine até a sacola.
 
 ## Favoritos da casa
 
@@ -52,11 +52,11 @@ Todos os modelos em um só lugar, com filtros por uso, número, cor e preço. O 
 
 ## Para ajudar na escolha
 
-O mesmo Dunk em sete cores, um guia que transforma a medida do pé em número, tênis separados por tipo de chão e respostas para as dúvidas mais comuns.
+O mesmo Dunk em doze cores, um guia que transforma a medida do pé em número, tênis separados por tipo de chão e respostas para as dúvidas mais comuns.
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/imagens/cores.jpg" alt="Seção Um Dunk, sete cores, com a versão preta e branca selecionada"></td>
+    <td width="50%"><img src="docs/imagens/cores.jpg" alt="Seção Um Dunk, doze cores, com a versão preta e branca selecionada"></td>
     <td width="50%"><img src="docs/imagens/medidas.jpg" alt="Guia Descubra o seu número, com 26,5 cm indicando o número 40"></td>
   </tr>
   <tr>

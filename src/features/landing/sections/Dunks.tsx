@@ -24,7 +24,7 @@ export function Dunks() {
       <div className="min-w-0">
         <h2 className="reveal text-5xl leading-[0.95] font-extrabold tracking-[-0.04em] lg:text-[min(6.6vw,11svh)]">
           Um Dunk, <br />
-          sete cores
+          doze cores
         </h2>
         <div ref={stage} aria-hidden className="relative h-[34svh] lg:h-[50svh]">
           {dunks.map((item, i) => {
@@ -48,7 +48,7 @@ export function Dunks() {
         </div>
         <fieldset className="relative z-10">
           <legend className="sr-only">Cor</legend>
-          <div className="grid grid-cols-7 gap-1 lg:max-w-3xl lg:gap-2">
+          <div className="grid grid-cols-6 gap-1 lg:grid-cols-12">
             {dunks.map((item, i) => (
               <label
                 key={item.id}
