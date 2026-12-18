@@ -6,6 +6,7 @@
 }
 
 :root {
+  --brand: #ff5a36;
   --arc-height: max(100svh, 38rem);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -15,7 +16,17 @@ body {
   font-family: var(--font-sans), sans-serif;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 button,
+summary,
 label {
   cursor: pointer;
 }
@@ -128,6 +139,144 @@ label:has(:focus-visible) {
 
 .ruler {
   transition: transform 450ms var(--ease-out);
+}
+
+/* Abertura */
+.hero-line {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.05em;
+  padding-block: 0.06em 0.16em;
+  margin-block: -0.06em -0.16em;
+}
+.hero-line > span {
+  display: inline-block;
+  animation: hero-line 900ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) backwards;
+}
+@keyframes hero-line {
+  from {
+    transform: translateY(125%);
+  }
+}
+.hero-up {
+  animation: hero-up 900ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) backwards;
+}
+@keyframes hero-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-line > span,
+  .hero-up {
+    animation: none;
+  }
+}
+
+/* Os dois "o" do nome se encostam e formam o loop */
+.loop {
+  letter-spacing: -0.13em;
+  margin-right: 0.09em;
+}
+
+/* Faixa de condições: anda com a rolagem, em Strip.tsx */
+.strip {
+  background: var(--brand);
+}
+
+/* Trilho de produtos */
+.rail {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.rail > * {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+/* Cores do Dunk */
+.swatch {
+  opacity: 0.75;
+  transition:
+    opacity 200ms ease,
+    transform 200ms var(--ease-out);
+}
+.swatch:has(:checked) {
+  background: #fff;
+  opacity: 1;
+}
+
+.question > summary {
+  list-style: none;
+}
+.question > summary::-webkit-details-marker {
+  display: none;
+}
+.question .chevron {
+  transition: transform 220ms var(--ease-out);
+}
+.question[open] .chevron {
+  transform: rotate(180deg);
+}
+/* A resposta abre até a própria altura; sem suporte, abre direto. */
+@supports (interpolate-size: allow-keywords) {
+  @media (prefers-reduced-motion: no-preference) {
+    .question {
+      interpolate-size: allow-keywords;
+    }
+    .question::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      transition:
+        block-size 240ms var(--ease-out),
+        opacity 180ms ease,
+        content-visibility 240ms allow-discrete;
+    }
+    .question[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+}
+.topic[aria-pressed="true"] {
+  background: #fff;
+  color: var(--color-ink);
+}
+.faq :focus-visible {
+  outline-color: #fff;
+}
+.ticket-arrow {
+  transition: transform 200ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ticket:hover .ticket-arrow {
+    transform: translateX(4px);
+  }
+  .topic[aria-pressed="false"]:hover {
+    background: #3a2a2e;
+  }
+}
+
+/* Entrada das seções, ligada à rolagem. Sem suporte, o conteúdo já aparece pronto. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
 }
 
 /* Portas da loja: o ângulo acompanha a rolagem, em Doors.tsx */

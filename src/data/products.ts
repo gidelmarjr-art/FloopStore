@@ -4,6 +4,8 @@ export type Product = {
   /** Versão curta, usada no letreiro gigante */
   word: string;
   category: string;
+  /** Nome da cor, nos modelos que têm mais de uma */
+  color?: string;
   summary: string;
   description: string;
   /** Valor ilustrativo */
@@ -175,6 +177,7 @@ const catalog: Product[] = [
     name: "Nike Dunk Low",
     word: "Dunk",
     category: "Lifestyle",
+    color: "Verde-claro e laranja",
     summary: "Verde-claro, marrom e laranja",
     description: "Cano baixo com swoosh e cadarço laranja.",
     price: 999.9,
@@ -274,10 +277,121 @@ const catalog: Product[] = [
   },
 ];
 
+type Colorway = Pick<Product, "id" | "summary" | "description" | "price" | "ground" | "details"> & {
+  color: string;
+};
+
+/** Outras cores do Dunk Low: a mesma forma 3D do modelo verde, com a pintura refeita. */
+const colorways: Colorway[] = [
+  {
+    id: "dunkpreto",
+    color: "Preto e branco",
+    summary: "Branco com painéis pretos",
+    description: "A combinação que vai com tudo, do swoosh à sola.",
+    price: 899.9,
+    ground: "#c9cdd2",
+    details: {
+      upper: {
+        title: "Preto no branco",
+        text: "Painéis e swoosh pretos sobre a base branca, sem terceira cor.",
+      },
+      inside: { title: "Forro preto", text: "Cadarço e colarinho pretos, com a língua branca no meio." },
+      heel: { title: "Nike em branco", text: "O nome aparece claro sobre a aba preta do calcanhar." },
+      sole: { title: "Sola preta", text: "Círculos na frente para girar, sob uma entressola branca." },
+    },
+  },
+  {
+    id: "dunkcinza",
+    color: "Cinza e branco",
+    summary: "Branco com painéis cinza-claros",
+    description: "Dois tons claros e nada mais. Fácil de usar todo dia.",
+    price: 899.9,
+    ground: "#8fb4cf",
+    details: {
+      upper: { title: "Cinza bem claro", text: "Os painéis contornam a base branca quase sem contraste." },
+      inside: { title: "Tudo em cinza", text: "Cadarço e forro seguem o tom dos painéis." },
+      heel: { title: "Aba cinza", text: "O nome vem em branco, discreto, no alto do calcanhar." },
+      sole: { title: "Sola no mesmo tom", text: "Cinza por baixo, com a entressola branca em volta." },
+    },
+  },
+  {
+    id: "dunkmarinho",
+    color: "Marinho e branco",
+    summary: "Branco com painéis azul-marinho",
+    description: "Cores de uniforme de faculdade, com a sola combinando.",
+    price: 899.9,
+    ground: "#7fa3e0",
+    details: {
+      upper: { title: "Marinho e branco", text: "Painéis escuros na biqueira, no cadarço e no calcanhar." },
+      inside: { title: "Forro marinho", text: "O azul entra pelo colarinho e vai até a palmilha." },
+      heel: { title: "Aba marinho", text: "O nome Nike em branco, no alto do calcanhar." },
+      sole: { title: "Azul por baixo", text: "Sola marinho, com ranhuras em círculo na frente." },
+    },
+  },
+  {
+    id: "dunkrosa",
+    color: "Rosa e branco",
+    summary: "Branco com painéis rosa",
+    description: "Rosa do cadarço à sola, com a base branca para equilibrar.",
+    price: 899.9,
+    ground: "#f7c04a",
+    details: {
+      upper: { title: "Rosa em volta", text: "Biqueira, laterais e swoosh rosa sobre a base branca." },
+      inside: { title: "Rosa por dentro", text: "Forro, palmilha e cadarço na mesma cor." },
+      heel: { title: "Aba rosa", text: "O nome Nike em branco, no alto do calcanhar." },
+      sole: { title: "Sola rosa", text: "A cor continua por baixo, depois da entressola branca." },
+    },
+  },
+  {
+    id: "dunktrigo",
+    color: "Trigo",
+    summary: "Trigo inteiro com sola caramelo",
+    description: "Uma cor só, da biqueira ao calcanhar.",
+    price: 999.9,
+    ground: "#7f9c8a",
+    details: {
+      upper: { title: "Uma cor só", text: "Base, painéis e swoosh em trigo, separados só pela costura." },
+      inside: { title: "Trigo por dentro", text: "Forro e cadarço seguem o tom de fora." },
+      heel: { title: "Nike em marrom", text: "As letras do calcanhar são o único contraste." },
+      sole: { title: "Sola caramelo", text: "Um tom mais escuro, sob a entressola em trigo." },
+    },
+  },
+  {
+    id: "dunkverdeamarelo",
+    color: "Verde e amarelo",
+    summary: "Branco e verde com swoosh amarelo",
+    description: "Verde-escuro nos painéis e um swoosh que aparece de longe.",
+    price: 949.9,
+    ground: "#f08a5d",
+    details: {
+      upper: { title: "Swoosh amarelo", text: "Sobre a base branca, entre os painéis verdes." },
+      inside: { title: "Cadarço branco", text: "Forro verde e logo amarelo na etiqueta da língua." },
+      heel: { title: "Aba verde", text: "O nome Nike em branco, no alto do calcanhar." },
+      sole: { title: "Sola verde", text: "Verde-escuro por baixo e entressola branca em volta." },
+    },
+  },
+];
+
+const green = catalog.find(({ id }) => id === "dunkverde")!;
+catalog.push(
+  ...colorways.map((item) => ({
+    ...item,
+    name: `Nike Dunk Low ${item.color}`,
+    word: green.word,
+    category: green.category,
+    model: `/models/${item.id}.glb`,
+    image: `/renders/${item.id}.webp`,
+    credit: green.credit,
+  })),
+);
+
 export const favorites = catalog.filter((product) => product.favorite);
 
 /** Todos os tênis, com os favoritos primeiro: assim o índice é o mesmo no arco e na loja. */
 export const products = [...favorites, ...catalog.filter((product) => !product.favorite)];
+
+/** Cores do Dunk Low, com a que está no arco em primeiro. */
+export const dunks = products.filter((product) => product.color);
 
 export const sizes = [37, 38, 39, 40, 41, 42, 43];
 

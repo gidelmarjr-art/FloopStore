@@ -1,12 +1,10 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, type MouseEvent } from "react";
-import { formatPrice, products, type Product } from "@/data/products";
-import { motion } from "@/lib/motion";
+import { useEffect } from "react";
+import { products, type Product } from "@/data/products";
 import { useStage } from "@/store/stage";
+import { ProductCard } from "./ProductCard";
 
 const normalize = (text: string) =>
   text
@@ -57,7 +55,6 @@ export function Shop({
   order?: string;
 }) {
   const enter = useStage((state) => state.enter);
-  const setIndex = useStage((state) => state.setIndex);
   const results = find(query, category, order);
 
   useEffect(() => enter("shop"), [enter]);
@@ -69,12 +66,6 @@ export function Shop({
       else params.delete(key);
     }
     window.history.replaceState(null, "", params.size ? `?${params}` : window.location.pathname);
-  };
-
-  // O tênis 3D parte do cartão clicado e viaja até a página dele.
-  const onOpen = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-    motion.origin = event.currentTarget.querySelector("img")!.getBoundingClientRect();
   };
 
   return (
@@ -128,33 +119,7 @@ export function Shop({
         <ul className="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 lg:grid-cols-3 lg:gap-x-5 lg:gap-y-12">
           {results.map((product, i) => (
             <li key={product.id} className="rise">
-              <Link
-                href={`/tenis/${product.id}`}
-                className="tile block"
-                onClick={onOpen}
-                onPointerEnter={() => setIndex(products.indexOf(product))}
-              >
-                <span
-                  className="grid aspect-square place-items-center overflow-hidden lg:aspect-[5/4]"
-                  style={{ background: product.ground }}
-                >
-                  <Image
-                    src={product.image}
-                    alt=""
-                    width={640}
-                    height={480}
-                    sizes="(min-width: 64rem) 33vw, 50vw"
-                    loading={i < 3 ? "eager" : "lazy"}
-                    className="tile-image w-[88%]"
-                  />
-                </span>
-                <span className="mt-3 block font-bold lg:text-xl">{product.name}</span>
-                <span className="block text-sm lg:text-base">
-                  {product.category}
-                  {product.favorite && ", favorito da casa"}
-                </span>
-                <span className="mt-1 block font-semibold tabular-nums">{formatPrice(product.price)}</span>
-              </Link>
+              <ProductCard product={product} eager={i < 3} />
             </li>
           ))}
         </ul>

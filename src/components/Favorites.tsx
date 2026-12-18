@@ -8,7 +8,6 @@ import { ARC, clamp, goBy, motion } from "@/lib/motion";
 import { prefersReducedMotion } from "@/lib/useReducedMotion";
 import { useStage } from "@/store/stage";
 import { Price } from "./Price";
-import { SiteHeader } from "./SiteHeader";
 import { Word } from "./Word";
 
 function Arrow({ direction }: { direction: "left" | "right" }) {
@@ -27,11 +26,8 @@ function Arrow({ direction }: { direction: "left" | "right" }) {
   );
 }
 
-/**
- * Arco 3D com os favoritos. `leading` indica que ele abre a página: só então traz o
- * cabeçalho e o título principal.
- */
-export function Favorites({ leading = false }: { leading?: boolean }) {
+/** Arco 3D com os favoritos. */
+export function Favorites() {
   const { index, loaded, enter, setArcTop } = useStage();
   const section = useRef<HTMLElement>(null);
   const router = useRouter();
@@ -47,7 +43,6 @@ export function Favorites({ leading = false }: { leading?: boolean }) {
   // Ao sair para outra página, o índice pode apontar para um tênis fora do arco.
   const product = favorites[index] ?? favorites[0];
   const href = `/tenis/${product.id}`;
-  const Title = leading ? "h1" : "h2";
 
   useEffect(() => {
     motion.anchor = stage.current;
@@ -123,12 +118,9 @@ export function Favorites({ leading = false }: { leading?: boolean }) {
       style={{ "--ground": product.ground } as CSSProperties}
       onKeyDown={onKeyDown}
     >
-      {leading && <SiteHeader current="/" className="relative z-20" />}
-      <Title
-        className={`relative z-20 px-5 text-center text-4xl leading-none font-extrabold tracking-tight lg:text-6xl ${leading ? "mt-3 lg:mt-0" : "mt-8 lg:mt-10"}`}
-      >
+      <h2 className="relative z-20 mt-8 px-5 text-center text-4xl leading-none font-extrabold tracking-tight lg:mt-10 lg:text-6xl">
         Os favoritos da casa
-      </Title>
+      </h2>
 
       <div ref={stage} className="arc relative min-h-0 flex-1">
         <Word key={product.id} word={product.word} />

@@ -1,17 +1,26 @@
-import type { ReactNode } from "react";
+import { Closeups } from "./Closeups";
 import { Doors } from "./Doors";
+import { Dunks } from "./Dunks";
 import { Favorites } from "./Favorites";
 import { Grounds } from "./Grounds";
+import { Hero } from "./Hero";
+import { Questions } from "./Questions";
 import { SiteFooter } from "./SiteFooter";
+import { Strip } from "./Strip";
+import { UnderThousand } from "./UnderThousand";
 
-/** Página inicial. Sem `hero`, o arco de favoritos abre a página. */
-export function Landing({ hero }: { hero?: ReactNode }) {
+export function Landing() {
   return (
     <>
       <main>
-        {hero}
-        <Favorites leading={!hero} />
+        <Hero />
+        <Strip />
+        <Favorites />
+        <UnderThousand />
+        <Dunks />
+        <Closeups />
         <Grounds />
+        <Questions />
         <Doors />
       </main>
       <SiteFooter />

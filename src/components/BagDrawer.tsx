@@ -98,7 +98,7 @@ export function BagDrawer() {
                 <span>Total</span>
                 <Price value={total} />
               </p>
-              <p className="mt-2">Projeto conceitual: não há venda nem pagamento.</p>
+              <p className="mt-2">Loja fictícia: o pedido termina aqui, sem pagamento.</p>
             </div>
           </>
         )}
