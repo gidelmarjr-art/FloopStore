@@ -71,27 +71,7 @@ export function SiteFooter() {
       <div className="mt-12">
         <div className="text-sm">
           <p className="max-w-xl text-base">
-            A FloopStore é uma loja fictícia, criada para portfólio e sem vínculo com a Nike. Preços, prazos e
-            condições são ilustrativos, e nenhuma compra é cobrada.
-          </p>
-          <h2 className="mt-6 text-base font-bold">Modelos 3D</h2>
-          <ul className="mt-1 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
-            {credits.map(({ title, author, url }) => (
-              <li key={url} className="py-1">
-                <a className="underline" href={url}>
-                  {title}
-                </a>
-                , de {author}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-3 max-w-xl">
-            Todos com licença{" "}
-            <a className="underline" href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">
-              CC BY 4.0
-            </a>
-            , adaptados: malha simplificada, alinhada e recomprimida. As outras cores do Dunk Low são
-            repinturas do mesmo modelo.
+            A FloopStore é uma loja fictícia, criada para portfólio e sem vínculo com a Nike. Preços, prazos e condições são ilustrativos, e nenhuma compra é cobrada.
           </p>
         </div>
       </div>

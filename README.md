@@ -1,4 +1,9 @@
-<h1 align="center">FloopStore</h1>
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/imagens/logo-escuro.png">
+    <img src="docs/imagens/logo-claro.png" alt="FloopStore" width="380">
+  </picture>
+</h1>
 
 <p align="center">
   Uma loja fictícia de tênis para ver cada par em 3D antes de comprar.<br>
