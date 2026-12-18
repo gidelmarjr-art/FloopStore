@@ -62,7 +62,7 @@ export function BuyControls({ product }: { product: Product }) {
       </fieldset>
       <button
         type="button"
-        className="press bg-ink mt-3 min-h-14 w-full px-6 text-lg font-bold text-white"
+        className="press bg-ink rounded-full mt-3 min-h-14 w-full px-6 text-lg font-bold text-white"
         onClick={addToBag}
       >
         Adicionar à sacola

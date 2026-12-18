@@ -151,7 +151,7 @@ export function Favorites() {
           </p>
           <Link
             href={href}
-            className="press bg-ink mt-4 inline-grid min-h-14 place-items-center px-8 text-lg font-bold text-white"
+            className="press bg-ink rounded-full mt-4 inline-grid min-h-14 place-items-center px-8 text-lg font-bold text-white"
           >
             Ver de perto
           </Link>
@@ -162,9 +162,12 @@ export function Favorites() {
       </div>
 
       {/* Posição no arco */}
-      <div aria-hidden className="relative z-20 mx-5 mt-6 mb-5 h-1 bg-white/40 lg:mx-8 lg:mb-8">
+      <div
+        aria-hidden
+        className="relative z-20 mx-5 mt-6 mb-5 h-1.5 overflow-hidden rounded-full bg-white/40 lg:mx-8 lg:mb-8"
+      >
         <div
-          className="ruler bg-ink h-full"
+          className="ruler bg-ink h-full rounded-full"
           style={{ width: `${100 / favorites.length}%`, transform: `translateX(${index * 100}%)` }}
         />
       </div>

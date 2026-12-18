@@ -24,7 +24,7 @@ export function Questions() {
   const list = questions.filter((item) => topic === "Todas" || item.topic === topic);
 
   return (
-    <section id="duvidas" className="faq bg-ink text-white">
+    <section id="duvidas" className="faq panel bg-ink text-white">
       <div className="grid gap-x-16 gap-y-12 px-5 py-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:px-8 lg:py-32">
         <div className="self-start lg:sticky lg:top-12">
           <h2 className="reveal text-5xl leading-[0.95] font-extrabold tracking-[-0.04em] lg:text-[min(5vw,6rem)]">
@@ -108,7 +108,7 @@ export function Questions() {
                     </ul>
                   )}
                   {sizes && (
-                    <div className="mt-5 overflow-x-auto">
+                    <div className="mt-5 overflow-x-auto rounded-2xl">
                       <table className="w-full text-center text-base tabular-nums lg:text-lg">
                         <caption className="mb-3 text-left text-base">Comprimento aproximado do pé</caption>
                         <tbody>

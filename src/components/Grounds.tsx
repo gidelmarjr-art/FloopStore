@@ -42,7 +42,7 @@ export function Grounds() {
 
   return (
     <section
-      className="ground grid min-h-svh items-center gap-y-4 overflow-hidden px-5 py-12 lg:py-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:px-8"
+      className="panel ground grid min-h-svh items-center gap-y-4 overflow-hidden px-5 py-12 lg:py-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:px-8"
       style={{ "--ground": chosen[0].ground } as CSSProperties}
     >
       <div className="relative z-10">
@@ -67,7 +67,7 @@ export function Grounds() {
           <p className="min-h-14 text-lg">{current.text}</p>
           <Link
             href={`/loja?categoria=${encodeURIComponent(current.category)}`}
-            className="press bg-ink mt-4 inline-grid min-h-14 place-items-center px-6 text-lg font-bold text-white"
+            className="press bg-ink rounded-full mt-4 inline-grid min-h-14 place-items-center px-6 text-lg font-bold text-white"
           >
             {chosen.length === 1 ? "Ver o tênis" : "Ver os tênis"} de {current.name.toLowerCase()}
           </Link>

@@ -224,7 +224,7 @@ export function PhotoRow() {
         {photos.map(({ src, width, height, href, title, note }, i) => (
           <li key={src} style={{ "--ratio": width / height } as CSSProperties}>
             <Link href={href} draggable={false} className="block select-none">
-              <span className="photo bg-[#e9e9ea]">
+              <span className="photo rounded-3xl bg-[#e9e9ea]">
                 <Image
                   src={src}
                   width={width}
@@ -251,7 +251,7 @@ export function PhotoRow() {
         <button
           type="button"
           aria-label={paused ? "Continuar a fileira de fotos" : "Pausar a fileira de fotos"}
-          className="photo-pause press absolute right-5 bottom-15 z-30 grid size-11 place-items-center bg-white lg:right-8"
+          className="photo-pause press absolute right-5 bottom-15 z-30 grid size-11 place-items-center rounded-full bg-white lg:right-8"
           onClick={() => setPaused(!paused)}
         >
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className="size-5">

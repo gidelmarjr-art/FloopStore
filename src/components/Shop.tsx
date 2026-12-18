@@ -131,7 +131,7 @@ export function Shop({ chosen = {} }: { chosen?: Chosen }) {
           type="button"
           aria-expanded={showFilters}
           aria-controls="filtros"
-          className="press bg-ink min-h-14 w-full px-5 text-lg font-bold text-white lg:hidden"
+          className="press bg-ink rounded-full min-h-14 w-full px-5 text-lg font-bold text-white lg:hidden"
           onClick={() => setShowFilters(!showFilters)}
         >
           {showFilters ? "Fechar filtros" : "Filtrar"}
@@ -251,7 +251,7 @@ export function Shop({ chosen = {} }: { chosen?: Chosen }) {
             </p>
             <button
               type="button"
-              className="press bg-ink min-h-14 px-6 text-lg font-bold text-white"
+              className="press bg-ink rounded-full min-h-14 px-6 text-lg font-bold text-white"
               onClick={clear}
             >
               Ver todos os tênis

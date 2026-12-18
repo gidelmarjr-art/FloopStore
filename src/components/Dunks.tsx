@@ -18,7 +18,7 @@ export function Dunks() {
   return (
     <section
       id="dunk"
-      className="ground grid min-h-svh items-center gap-x-10 gap-y-2 overflow-hidden px-5 py-16 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:px-8 lg:py-12"
+      className="panel ground grid min-h-svh items-center gap-x-10 gap-y-2 overflow-hidden px-5 py-16 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:px-8 lg:py-12"
       style={{ "--ground": product.ground } as CSSProperties}
     >
       <div className="min-w-0">

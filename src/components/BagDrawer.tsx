@@ -56,7 +56,7 @@ export function BagDrawer() {
               {lines.map(({ product, size, quantity }) => (
                 <li key={`${product.id}-${size}`} className="flex gap-4">
                   <div
-                    className="grid size-24 shrink-0 place-items-center"
+                    className="grid size-24 shrink-0 place-items-center rounded-2xl"
                     style={{ background: product.ground }}
                   >
                     <Image src={product.image} alt="" width={88} height={66} />

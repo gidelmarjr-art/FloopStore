@@ -21,7 +21,7 @@ export function ProductCard({ product, eager = false }: { product: Product; eage
   return (
     <Link href={`/tenis/${product.id}`} className="tile block" onClick={onOpen}>
       <span
-        className="relative grid aspect-square place-items-center overflow-hidden lg:aspect-[5/4]"
+        className="relative grid aspect-square place-items-center overflow-hidden rounded-3xl lg:aspect-[5/4]"
         style={{ background: product.ground }}
       >
         <Image
@@ -34,7 +34,9 @@ export function ProductCard({ product, eager = false }: { product: Product; eage
           className="tile-image w-[88%]"
         />
         {product.price >= terms.freeShipping && (
-          <span className="absolute top-0 left-0 bg-white px-2.5 py-1.5 text-sm font-bold">Frete grátis</span>
+          <span className="absolute top-2.5 left-2.5 rounded-full bg-white px-3 py-1.5 lg:top-4 lg:left-4 text-sm font-bold">
+            Frete grátis
+          </span>
         )}
       </span>
       <span className="mt-3 block leading-tight font-bold lg:text-xl">{product.name}</span>

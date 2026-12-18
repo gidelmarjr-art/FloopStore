@@ -23,7 +23,7 @@ export function SizeGuide() {
   return (
     <section
       id="medidas"
-      className="grid items-center gap-x-12 gap-y-10 overflow-hidden bg-[#a9d8f7] px-5 py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:px-8 lg:py-24"
+      className="panel grid items-center gap-x-12 gap-y-10 overflow-hidden bg-[#a9d8f7] px-5 py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:px-8 lg:py-24"
     >
       <div>
         <h2 className="reveal text-4xl leading-none font-extrabold tracking-tight lg:text-[min(5.2vw,5.5rem)]">
@@ -79,7 +79,7 @@ export function SizeGuide() {
           </p>
           <Link
             href={`/loja?numero=${size}`}
-            className="press bg-ink grid min-h-14 place-items-center px-6 text-lg font-bold text-white tabular-nums"
+            className="press bg-ink rounded-full grid min-h-14 place-items-center px-6 text-lg font-bold text-white tabular-nums"
           >
             Ver {available.length} tênis no {size}
           </Link>

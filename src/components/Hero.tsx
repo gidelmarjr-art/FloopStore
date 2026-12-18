@@ -1,16 +1,14 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { PhotoRow } from "./PhotoRow";
-import { SiteHeader } from "./SiteHeader";
 
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 /** Abertura: título no centro e uma fileira de fotos que se abre a partir de um monte. */
 export function Hero() {
   return (
-    <section className="flex h-svh min-h-[42rem] flex-col overflow-hidden bg-white">
-      <SiteHeader />
-      <div className="px-5 pt-[min(5svh,2.75rem)] pb-[min(5svh,2.75rem)] text-center">
+    <section className="flex h-[calc(100svh-7rem)] min-h-[38rem] flex-col overflow-hidden bg-white">
+      <div className="px-5 pt-[min(3svh,1.75rem)] pb-[min(5svh,2.75rem)] text-center">
         <h1 className="text-[min(13.2vw,8.5svh)] leading-[0.94] font-extrabold tracking-[-0.05em] lg:text-[min(7vw,12svh)]">
           <span className="hero-line">
             <span>O par certo,</span>
@@ -28,7 +26,7 @@ export function Hero() {
         <div className="hero-up mt-5 flex flex-wrap justify-center gap-2 lg:mt-6" style={delay(300)}>
           <Link
             href="/loja"
-            className="press bg-ink grid min-h-14 place-items-center px-7 text-lg font-bold text-white"
+            className="press bg-ink rounded-full grid min-h-14 place-items-center px-7 text-lg font-bold text-white"
           >
             Comprar tênis
           </Link>

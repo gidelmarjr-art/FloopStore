@@ -36,7 +36,7 @@ const credits = [...new Map(products.map(({ credit }) => [credit.url, credit])).
 
 export function SiteFooter() {
   return (
-    <footer className="overflow-hidden bg-[var(--brand)] px-5 pt-12 lg:px-8 lg:pt-16">
+    <footer className="overflow-hidden rounded-t-[2rem] bg-[var(--brand)] lg:rounded-t-[3rem] px-5 pt-12 lg:px-8 lg:pt-16">
       <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
         {groups.map(({ title, links }) => (
           <nav key={title} aria-label={title}>

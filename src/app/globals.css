@@ -274,6 +274,7 @@ label:has(:focus-visible) {
 
 /* Cores do Dunk */
 .swatch {
+  border-radius: 1rem;
   opacity: 0.75;
   transition:
     opacity 200ms ease,
@@ -353,129 +354,54 @@ label:has(:focus-visible) {
   }
 }
 
-/* Pilha de caixas do fim da página, em Boxes.tsx */
-.pile {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.25rem 0.5rem;
-}
-.box {
-  position: relative;
-  aspect-ratio: 2 / 1;
-  transform: translateX(var(--shift));
-}
-.box[data-open="true"],
-.box:hover,
-.box:focus-within {
-  z-index: 20 !important;
-}
-@media (max-width: 63.99rem) {
-  /* Com número ímpar, uma caixa fica sozinha no alto da pilha. */
-  .box:first-child:nth-last-child(odd) {
-    grid-column: span 2;
-    width: calc(50% - 0.25rem);
-    margin-inline: auto;
-  }
+/* Seção colorida com cantos redondos, solta das bordas da tela */
+.panel {
+  margin: 0 0.75rem 0.75rem;
+  border-radius: 1.75rem;
 }
 @media (min-width: 64rem) {
-  .pile {
-    grid-template-columns: repeat(5, 1fr);
-    gap: 0.25rem 0.75rem;
+  .panel {
+    margin: 0 1rem 1rem;
+    border-radius: 2.75rem;
   }
 }
-.box-link {
-  position: absolute;
-  inset: 0;
-}
-.box-inside {
-  position: absolute;
-  inset: 12% 2% 60%;
-  background: color-mix(in oklab, var(--box) 45%, var(--color-ink));
-}
-.box-front {
-  position: absolute;
-  inset: 24% 1.5% 0;
-  display: flex;
-  align-items: flex-end;
-  background: var(--box);
-}
-.box-label {
-  width: 100%;
-  margin: 0 5% 5%;
-  padding: 0.35rem 0.6rem;
-  background: #fff;
-  font-size: clamp(0.8rem, 1.1vw, 1.05rem);
-  line-height: 1.3;
-}
-.box-lid {
-  position: absolute;
-  inset: 0 0 72%;
-  background: color-mix(in oklab, var(--box) 82%, var(--color-ink));
-  transform-origin: 0% 100%;
-  transition: transform 380ms var(--ease-out);
-}
-.box-shoe {
-  position: absolute;
-  inset: auto 4% 0;
-  width: 92%;
-  transform: translateY(4%) scale(0.9);
-  clip-path: inset(0 0 25% 0);
+
+/* Convite para a loja, em EnterShop.tsx */
+.field-video {
   opacity: 0;
-  transition:
-    transform 380ms var(--ease-out),
-    opacity 120ms ease 200ms;
+  transition: opacity 600ms ease;
 }
-.box[data-open="true"] .box-lid,
-.box-link:focus-visible .box-lid {
-  transform: translate(-4%, -175%) rotate(-11deg);
-}
-.box[data-open="true"] .box-shoe,
-.box-link:focus-visible .box-shoe {
+.field-video[data-on] {
   opacity: 1;
-  transform: translateY(-28%);
-  transition:
-    transform 560ms var(--ease-out) 60ms,
-    opacity 80ms ease;
+}
+.arrow-button svg {
+  transition: transform 250ms var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
-  .box:hover .box-lid {
-    transform: translate(-4%, -175%) rotate(-11deg);
-  }
-  .box:hover .box-shoe {
-    opacity: 1;
-    transform: translateY(-28%);
-    transition:
-      transform 560ms var(--ease-out) 60ms,
-      opacity 80ms ease;
+  .arrow-button:hover svg {
+    transform: rotate(45deg);
   }
 }
-/* Queda com um quique curto, como papelão. */
-@media (prefers-reduced-motion: no-preference) {
-  .pile[data-pile="up"] .box {
-    transform: translate(var(--shift), -110vh) rotate(4deg);
-  }
-  .pile[data-pile="down"] .box {
-    transition: transform 900ms var(--wait-phone)
-      linear(
-        0,
-        0.03 12%,
-        0.13 24%,
-        0.3 36%,
-        0.54 48%,
-        0.84 60%,
-        1 66%,
-        0.965 74%,
-        0.955 78%,
-        0.97 84%,
-        1 91%,
-        0.994 95%,
-        1
-      );
-  }
-  @media (min-width: 64rem) {
-    .pile[data-pile="down"] .box {
-      transition-delay: var(--wait);
-    }
+
+/* Cabeçalho: sai ao descer a página e volta ao subir */
+.site-header {
+  transition: transform 260ms var(--ease-out);
+}
+.site-header[data-away="true"]:not(:focus-within) {
+  transform: translateY(-100%);
+}
+.menu-chevron {
+  transition: transform 200ms var(--ease-out);
+}
+.menu {
+  box-shadow: 0 18px 50px rgb(21 10 12 / 0.22);
+  transform-origin: top;
+  animation: menu 200ms var(--ease-out);
+}
+@keyframes menu {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
   }
 }
 
@@ -492,24 +418,27 @@ label:has(:focus-visible) {
 }
 .slider::-webkit-slider-runnable-track {
   height: 0.5rem;
+  border-radius: 999px;
   background: var(--color-ink);
 }
 .slider::-moz-range-track {
   height: 0.5rem;
+  border-radius: 999px;
   background: var(--color-ink);
 }
 .slider::-webkit-slider-thumb {
   appearance: none;
-  width: 2rem;
+  width: 2.75rem;
   height: 2.75rem;
+  border-radius: 999px;
   margin-top: -1.125rem;
   background: var(--brand);
 }
 .slider::-moz-range-thumb {
-  width: 2rem;
+  width: 2.75rem;
   height: 2.75rem;
   border: 0;
-  border-radius: 0;
+  border-radius: 999px;
   background: var(--brand);
 }
 
@@ -519,7 +448,8 @@ label:has(:focus-visible) {
   min-height: 2.75rem;
   align-items: center;
   gap: 0.6rem;
-  padding-inline: 0.75rem;
+  padding-inline: 0.95rem;
+  border-radius: 999px;
   background: #efedee;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -575,10 +505,18 @@ label:has(:focus-visible) {
 .field {
   min-height: 3rem;
   width: 100%;
+  border-radius: 999px;
   background: #efedee;
-  padding-inline: 0.875rem;
+  padding-inline: 1.25rem;
   font-size: 1rem;
   font-weight: 400;
+}
+select.field {
+  appearance: none;
+  padding-right: 2.75rem;
+  background: #efedee
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23150a0c' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    right 1rem center / 1.1rem no-repeat;
 }
 .field::placeholder {
   color: #5f5759;
@@ -590,6 +528,7 @@ label:has(:focus-visible) {
 }
 
 .arrow {
+  border-radius: 999px;
   display: grid;
   place-items: center;
   flex: none;
@@ -601,6 +540,7 @@ label:has(:focus-visible) {
   display: grid;
   place-items: center;
   min-height: 2.75rem;
+  border-radius: 0.875rem;
   background: rgb(255 255 255 / 0.3);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -647,6 +587,7 @@ label:has(:focus-visible) {
   max-height: none;
   max-width: none;
   margin: 0;
+  border-radius: 2rem 0 0 2rem;
   background: #fff;
   color: var(--color-ink);
   transform: translateX(100%);
@@ -680,6 +621,7 @@ label:has(:focus-visible) {
 @media (prefers-reduced-motion: reduce) {
   .word-clip > span,
   .caption,
+  .menu,
   .rise {
     animation: none;
   }
@@ -688,10 +630,10 @@ label:has(:focus-visible) {
   .chapter[data-active="true"],
   .next-image,
   .tile-image,
-  .box-lid,
-  .box-shoe,
   .guide-shoe,
   .place,
+  .site-header,
+  .arrow-button svg,
   .stepper,
   .ruler,
   .press,

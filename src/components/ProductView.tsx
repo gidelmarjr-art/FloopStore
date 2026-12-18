@@ -63,7 +63,10 @@ export function ProductView({ product }: { product: Product }) {
         <DragArea />
 
         <div className="pointer-events-none sticky top-0 z-30 h-0">
-          <SiteHeader className={`transition-colors duration-500 ${tone === "dark" ? "text-white" : ""}`} />
+          <SiteHeader
+            bare
+            className={`transition-colors duration-500 ${tone === "dark" ? "text-white" : ""}`}
+          />
         </div>
 
         <section ref={opening} className="relative flex h-svh flex-col justify-end">
@@ -87,7 +90,7 @@ export function ProductView({ product }: { product: Product }) {
               <p className="text-2xl font-bold tabular-nums">{formatPrice(product.price)}</p>
               <a
                 href="#comprar"
-                className="press bg-ink pointer-events-auto grid min-h-14 place-items-center px-5 text-lg font-bold whitespace-nowrap text-white lg:px-6"
+                className="press bg-ink rounded-full pointer-events-auto grid min-h-14 place-items-center px-5 text-lg font-bold whitespace-nowrap text-white lg:px-6"
                 onClick={(event) => {
                   event.preventDefault();
                   buy.current?.scrollIntoView({ behavior: prefersReducedMotion() ? "instant" : "smooth" });

@@ -49,7 +49,7 @@ export function Closeups() {
                 aria-label={`${title}: ver ${product.name} em 3D`}
               >
                 <span
-                  className={`relative block grow overflow-hidden ${i === 0 ? "min-h-[62vw] lg:min-h-[34rem]" : "min-h-[50vw] lg:min-h-[17rem]"}`}
+                  className={`relative block grow overflow-hidden rounded-3xl lg:rounded-[2.25rem] ${i === 0 ? "min-h-[62vw] lg:min-h-[34rem]" : "min-h-[50vw] lg:min-h-[17rem]"}`}
                   style={{ background: product.ground }}
                 >
                   <Image
