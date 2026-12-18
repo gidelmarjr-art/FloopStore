@@ -1,0 +1,321 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #150a0c;
+  --font-sans: var(--font-archivo);
+}
+
+:root {
+  --arc-height: max(100svh, 38rem);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+body {
+  color: var(--color-ink);
+  font-family: var(--font-sans), sans-serif;
+}
+
+button,
+label {
+  cursor: pointer;
+}
+
+:focus-visible,
+label:has(:focus-visible) {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+/* O ambiente inteiro muda de cor junto com o tênis */
+.ground {
+  background: var(--ground);
+  overflow-x: clip;
+  transition: background-color 600ms var(--ease-out);
+}
+
+.press {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 160ms ease,
+    color 160ms ease;
+}
+.press:active {
+  transform: scale(0.96);
+}
+
+.word {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  color: #fff;
+  font-size: min(calc(140vw / var(--length)), 33vw, 24svh);
+  font-stretch: 112%;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  white-space: pre;
+}
+@media (min-width: 64rem) {
+  .word {
+    align-items: center;
+    font-size: min(calc(128vw / var(--length)), 27vw, 62svh);
+  }
+}
+/* No arco, o nome sobe para aparecer por cima dos tênis */
+.arc .word {
+  align-items: flex-start;
+  padding-top: 0.06em;
+}
+.word-clip {
+  display: block;
+  overflow-y: clip;
+  padding-block: 0.06em 0.04em;
+}
+.word-clip > span {
+  display: block;
+  animation: letter 700ms var(--ease-out) calc(180ms + var(--i) * 35ms) backwards;
+}
+@keyframes letter {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+/* Texto de um capítulo: só aparece quando a câmera chega nele */
+@media (scripting: enabled) {
+  .chapter {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(24px);
+    transition:
+      opacity 250ms ease,
+      transform 250ms ease,
+      visibility 250ms;
+  }
+  .chapter[data-active="true"] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 500ms var(--ease-out) 120ms,
+      transform 600ms var(--ease-out) 120ms,
+      visibility 0s;
+  }
+}
+
+.next-image {
+  transition: transform 500ms var(--ease-out);
+}
+
+.rise {
+  animation: rise 450ms var(--ease-out) 150ms backwards;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.nav[aria-current],
+.filter[aria-pressed="true"] {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+.ruler {
+  transition: transform 450ms var(--ease-out);
+}
+
+/* Portas da loja: o ângulo acompanha a rolagem, em Doors.tsx */
+.doors {
+  perspective: 1400px;
+}
+.door {
+  position: absolute;
+  inset-block: 0;
+  display: flex;
+  width: 50%;
+}
+.door-left {
+  left: 0;
+  transform: rotateY(70deg);
+  transform-origin: left;
+}
+.door-right {
+  right: 0;
+  transform: rotateY(-70deg);
+  transform-origin: right;
+}
+.door-column {
+  flex: 1;
+  transform: translateY(-14%);
+}
+@media (max-width: 63.99rem) {
+  .door-column:nth-child(2) {
+    display: none;
+  }
+}
+
+/* Escolha pelo chão */
+.place {
+  font-size: clamp(2.5rem, 7.5vw, 7rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  opacity: 0.55;
+  transform-origin: left;
+  transition:
+    opacity 200ms ease,
+    transform 300ms var(--ease-out);
+}
+.place:has(:focus-visible) {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+.place:has(:checked) {
+  opacity: 1;
+  transform: translateX(0.12em);
+}
+.stepper {
+  opacity: 0;
+  transition:
+    transform 300ms var(--ease-out),
+    opacity 180ms ease;
+}
+.stepper[data-in="true"] {
+  opacity: 1;
+  transition:
+    transform 700ms var(--ease-out),
+    opacity 250ms ease;
+}
+
+.caption {
+  animation: caption 220ms var(--ease-out);
+}
+@keyframes caption {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.field {
+  min-height: 3rem;
+  width: 100%;
+  background: #efedee;
+  padding-inline: 0.875rem;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.field::placeholder {
+  color: #5f5759;
+  opacity: 1;
+}
+
+.tile-image {
+  transition: transform 450ms var(--ease-out);
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.size {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  background: rgb(255 255 255 / 0.3);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.size:has(:checked) {
+  background: var(--color-ink);
+  color: #fff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .next:hover .next-image {
+    transform: translateX(1rem) rotate(-4deg);
+  }
+  .tile:hover .tile-image {
+    transform: translateY(-4%) rotate(-5deg) scale(1.05);
+  }
+  .place:not(:has(:checked)):hover {
+    opacity: 0.8;
+  }
+  .nav:hover,
+  .filter:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+  .size:not(:has(:checked)):hover {
+    background: rgb(255 255 255 / 0.55);
+  }
+}
+
+.drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(26rem, 100vw);
+  height: 100dvh;
+  max-height: none;
+  max-width: none;
+  margin: 0;
+  background: #fff;
+  color: var(--color-ink);
+  transform: translateX(100%);
+  transition:
+    transform 350ms cubic-bezier(0.32, 0.72, 0, 1),
+    overlay 350ms allow-discrete,
+    display 350ms allow-discrete;
+}
+.drawer::backdrop {
+  background: rgb(0 0 0 / 0);
+  transition:
+    background-color 350ms ease,
+    overlay 350ms allow-discrete,
+    display 350ms allow-discrete;
+}
+.drawer[open] {
+  transform: none;
+}
+.drawer[open]::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+@starting-style {
+  .drawer[open] {
+    transform: translateX(100%);
+  }
+  .drawer[open]::backdrop {
+    background: rgb(0 0 0 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word-clip > span,
+  .caption,
+  .rise {
+    animation: none;
+  }
+  .ground,
+  .chapter,
+  .chapter[data-active="true"],
+  .next-image,
+  .tile-image,
+  .place,
+  .stepper,
+  .ruler,
+  .press,
+  .drawer,
+  .drawer::backdrop {
+    transition: none;
+  }
+}

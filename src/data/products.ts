@@ -1,0 +1,285 @@
+export type Product = {
+  id: string;
+  name: string;
+  /** Versão curta, usada no letreiro gigante */
+  word: string;
+  category: string;
+  summary: string;
+  description: string;
+  /** Valor ilustrativo */
+  price: number;
+  /** Aparece no arco "Os favoritos da casa". Sem isso, fica só na Loja */
+  favorite?: boolean;
+  /** Arquivo .glb em /public/models, com o bico apontando para +X */
+  model: string;
+  /** Render estático usado no seletor e na sacola */
+  image: string;
+  /** Cor do ambiente inteiro */
+  ground: string;
+  /** Um capítulo de câmera para cada parte, na página do tênis */
+  details: Record<"upper" | "inside" | "heel" | "sole", { title: string; text: string }>;
+  /** Crédito exigido pela licença CC BY 4.0 */
+  credit: { title: string; author: string; url: string };
+};
+
+const catalog: Product[] = [
+  {
+    id: "dunksb",
+    name: "Nike SB Dunk Low",
+    word: "SB Dunk",
+    category: "Skate",
+    summary: "Verde, marrom e grafismos coloridos",
+    description: "Cadarço verde, costura laranja e um desenho diferente em cada lado.",
+    price: 1299.9,
+    favorite: true,
+    model: "/models/dunksb.glb",
+    image: "/renders/dunksb.webp",
+    ground: "#9dbb6d",
+    details: {
+      upper: {
+        title: "Costura laranja",
+        text: "Contorna a lateral, entre os grafismos do calcanhar e a biqueira de textura rachada.",
+      },
+      inside: {
+        title: "Cano baixo",
+        text: "A etiqueta Nike SB fica na língua, e o cadarço verde desce até a biqueira.",
+      },
+      heel: {
+        title: "Nike no verde",
+        text: "O nome vem na faixa do calcanhar, acima do grafismo que dá a volta no tênis.",
+      },
+      sole: {
+        title: "Feita para girar",
+        text: "Círculos na frente, ranhuras no calcanhar e o emblema verde no meio.",
+      },
+    },
+    credit: {
+      title: "Nike SB Photoscan",
+      author: "3djon",
+      url: "https://sketchfab.com/3d-models/nike-sb-photoscan-2ce1c205c1f94c7db2d1af072e8b75b4",
+    },
+  },
+  {
+    id: "jordan1",
+    name: "Air Jordan 1 High",
+    word: "Jordan",
+    category: "Lifestyle",
+    summary: "Vinho, branco e preto",
+    description: "Cano alto com jeito de tênis guardado desde 1985.",
+    price: 1399.9,
+    favorite: true,
+    model: "/models/jordan1.glb",
+    image: "/renders/jordan1.webp",
+    ground: "#e5695e",
+    details: {
+      upper: {
+        title: "Swoosh preto",
+        text: "Painéis vinho em volta do branco e a asa do Air Jordan no tornozelo.",
+      },
+      inside: { title: "Colarinho alto", text: "Forro preto e etiqueta vermelha na ponta da língua." },
+      heel: {
+        title: "Vinho até o alto",
+        text: "O calcanhar fecha em vinho, sobre a entressola amarelada de tênis antigo.",
+      },
+      sole: { title: "Sola toda em vinho", text: "Um círculo sob a ponta do pé e ranhuras no calcanhar." },
+    },
+    credit: {
+      title: "Air Jordan 1 1985",
+      author: "gianpego",
+      url: "https://sketchfab.com/3d-models/air-jordan-1-1985-2614cef9a3724ec5852144446fbb726f",
+    },
+  },
+  {
+    id: "presto",
+    name: "Nike React Presto",
+    word: "Presto",
+    category: "Corrida",
+    summary: "Preto e roxo com detalhes amarelos",
+    description: "Cabedal que veste como meia e entressola com recortes rosa e verde-água.",
+    price: 849.9,
+    favorite: true,
+    model: "/models/presto.glb",
+    image: "/renders/presto.webp",
+    ground: "#f0c53c",
+    details: {
+      upper: { title: "Uma gaiola roxa", text: "A peça roxa segura o pé e guia o cadarço mesclado." },
+      inside: { title: "Um polvo na palmilha", text: "O desenho roxo só aparece antes de calçar." },
+      heel: {
+        title: "Amarelo atrás",
+        text: "Faixa amarela no calcanhar e uma alça clara para calçar rápido.",
+      },
+      sole: { title: "Recortes coloridos", text: "Preto na frente, verde-água atrás e rosa na lateral." },
+    },
+    credit: {
+      title: "NIKE REACT PRESTO RUNNING SHOES",
+      author: "FletchTech",
+      url: "https://sketchfab.com/3d-models/nike-react-presto-running-shoes-c9b878b60d524413becd63dae298b027",
+    },
+  },
+  {
+    id: "lebron9",
+    name: "LeBron 9 P.S. Elite",
+    word: "LeBron",
+    category: "Basquete",
+    summary: "Cinza, rosa e verde-água",
+    description: "Cano alto para quadra, com cadarço rosa e sola translúcida.",
+    price: 1799.9,
+    favorite: true,
+    model: "/models/lebron9.glb",
+    image: "/renders/lebron9.webp",
+    ground: "#54c1b5",
+    details: {
+      upper: { title: "Armadura cinza", text: "Painel lateral alto, swoosh branco e cadarço rosa." },
+      inside: { title: "Forro rosa", text: "Colarinho acolchoado que abraça o tornozelo." },
+      heel: { title: "Duas torres atrás", text: "As laterais sobem e deixam a alça no meio." },
+      sole: { title: "Verde-água por baixo", text: "Placas escuras e verde-água entre bordas amareladas." },
+    },
+    credit: {
+      title: "LeBron 9 P.S. Elite 'South Beach'",
+      author: "isthatg",
+      url: "https://sketchfab.com/3d-models/lebron-9-ps-elite-south-beach-71de3b1bf8574744b148f0941f32fbfe",
+    },
+  },
+  {
+    id: "airforce",
+    name: "Nike Air Force 1",
+    word: "Force 1",
+    category: "Lifestyle",
+    summary: "Camuflado cinza com verde-limão",
+    description: "O clássico de sola grossa, com palmilha verde-limão.",
+    price: 899.9,
+    favorite: true,
+    model: "/models/airforce.glb",
+    image: "/renders/airforce.webp",
+    ground: "#b3d743",
+    details: {
+      upper: {
+        title: "Camuflado com raios",
+        text: "Tons de cinza cortados por verde-limão, com swoosh escuro.",
+      },
+      inside: {
+        title: "Verde-limão por dentro",
+        text: "A cor da estampa continua na palmilha, com a marca Nike.",
+      },
+      heel: { title: "Calcanhar liso", text: "Um painel cinza-escuro equilibra a estampa." },
+      sole: { title: "Círculos do Air Force", text: "Dois desenhos circulares, um sob cada apoio do pé." },
+    },
+    credit: {
+      title: "Air Force",
+      author: "matousekfoto",
+      url: "https://sketchfab.com/3d-models/air-force-348c77822bff4de3b6df59839b2fd201",
+    },
+  },
+  {
+    id: "dunkverde",
+    name: "Nike Dunk Low",
+    word: "Dunk",
+    category: "Lifestyle",
+    summary: "Verde-claro, marrom e laranja",
+    description: "Cano baixo com swoosh e cadarço laranja.",
+    price: 999.9,
+    favorite: true,
+    model: "/models/dunkverde.glb",
+    image: "/renders/dunkverde.webp",
+    ground: "#f2943a",
+    details: {
+      upper: { title: "Swoosh laranja", text: "Marrom perfurado na biqueira e verde-claro em volta." },
+      inside: {
+        title: "Cadarço que chama",
+        text: "Laranja de ponta a ponta, com a etiqueta Nike na língua.",
+      },
+      heel: { title: "Nike em verde", text: "O nome vem em relevo sobre o painel laranja." },
+      sole: { title: "Borracha caramelo", text: "Uma cor só, do calcanhar à ponta." },
+    },
+    credit: {
+      title: "Nike Dunks (Game Ready / 2K PBR)",
+      author: "Meerschaum Digital",
+      url: "https://sketchfab.com/3d-models/nike-dunks-game-ready-2k-pbr-d88162d9ac244b0d9a3aaceaefe475fd",
+    },
+  },
+  {
+    id: "pegasustrail",
+    name: "Nike Pegasus Trail",
+    word: "Trail",
+    category: "Trilha",
+    summary: "Azul-ardósia, laranja e vermelho",
+    description: "Feito para terra e chuva, com sola vermelha cheia de garras.",
+    price: 1099.9,
+    favorite: true,
+    model: "/models/pegasustrail.glb",
+    image: "/renders/pegasustrail.webp",
+    ground: "#8dabc8",
+    details: {
+      upper: { title: "Swoosh gigante", text: "O swoosh escuro atravessa a lateral azul-ardósia." },
+      inside: { title: "Laranja por dentro", text: "Colarinho laranja e cadarço preto pontilhado." },
+      heel: { title: "Alça verde", text: "Fácil de puxar, com o nome do modelo impresso." },
+      sole: { title: "Garras vermelhas", text: "Travas em toda a sola, que sobem pela ponta." },
+    },
+    credit: {
+      title: "Pegasus Trail",
+      author: "matousekfoto",
+      url: "https://sketchfab.com/3d-models/pegasus-trail-0938bb5f909f4070ae9281b3e37673f1",
+    },
+  },
+  {
+    id: "pegasus36",
+    name: "Nike Air Zoom Pegasus 36",
+    word: "Pegasus",
+    category: "Corrida",
+    summary: "Cinza mescla com sola coral",
+    description: "Malha leve para o treino de todo dia.",
+    price: 799.9,
+    favorite: true,
+    model: "/models/pegasus36.glb",
+    image: "/renders/pegasus36.webp",
+    ground: "#f09a80",
+    details: {
+      upper: { title: "Malha mescla", text: "Fios claros e escuros em um cabedal só, com swoosh preto." },
+      inside: { title: "Tom sobre tom", text: "O cadarço cinza some na malha, preso por laçadas pretas." },
+      heel: { title: "Colarinho aberto atrás", text: "A borda curva para fora e se afasta do tendão." },
+      sole: {
+        title: "Sola coral",
+        text: "Travas pequenas na frente, trilhos na lateral e um swoosh no meio.",
+      },
+    },
+    credit: {
+      title: "Nike Air Zoom Pegasus 36",
+      author: "quaz30",
+      url: "https://sketchfab.com/3d-models/nike-air-zoom-pegasus-36-00fd99e778c244c3bd3b65f99dad7cb2",
+    },
+  },
+  {
+    id: "airmax95",
+    name: "Nike Air Max 95",
+    word: "Max 95",
+    category: "Lifestyle",
+    summary: "Estampa animal com cadarço vermelho",
+    description: "Camadas de estampas diferentes sobre as bolhas de ar aparentes.",
+    price: 1499.9,
+    favorite: true,
+    model: "/models/airmax95.glb",
+    image: "/renders/airmax95.webp",
+    ground: "#dbb67c",
+    details: {
+      upper: { title: "Estampas em camadas", text: "Onça, zebra e pelo malhado empilhados na lateral." },
+      inside: { title: "Cadarço vermelho", text: "Contrasta com a língua preta e o forro caramelo." },
+      heel: { title: "Ar à vista", text: "A bolha verde aparece no calcanhar, abaixo do logo." },
+      sole: { title: "Janela verde", text: "A câmara de ar também aparece no meio da sola preta." },
+    },
+    credit: {
+      title: "Nike Air Max 95 Animal",
+      author: "arnelubbers",
+      url: "https://sketchfab.com/3d-models/nike-air-max-95-animal-638fc15fedce42c2ac85f1feed724eb0",
+    },
+  },
+];
+
+export const favorites = catalog.filter((product) => product.favorite);
+
+/** Todos os tênis, com os favoritos primeiro: assim o índice é o mesmo no arco e na loja. */
+export const products = [...favorites, ...catalog.filter((product) => !product.favorite)];
+
+export const sizes = [37, 38, 39, 40, 41, 42, 43];
+
+export const formatPrice = (value: number) =>
+  value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
