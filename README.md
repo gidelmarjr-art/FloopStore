@@ -92,13 +92,13 @@ No fim da página, um campo com o capim balançando ao vento convida a entrar na
 
 ## Tecnologias
 
-| Parte | Com o que foi feita |
-|---|---|
-| Site | Next.js, React e TypeScript |
-| Visual | Tailwind CSS |
-| 3D | Three.js e React Three Fiber |
-| Animações | GSAP, CSS e NumberFlow |
-| Sacola e cena | Zustand |
+| Parte         | Com o que foi feita          |
+| ------------- | ---------------------------- |
+| Site          | Next.js, React e TypeScript  |
+| Visual        | Tailwind CSS                 |
+| 3D            | Three.js e React Three Fiber |
+| Animações     | GSAP, CSS e NumberFlow       |
+| Sacola e cena | Zustand                      |
 
 ## Como o código está organizado
 
@@ -128,24 +128,6 @@ public/
 
 docs/imagens/           imagens deste README
 ```
-
-## Créditos dos modelos 3D
-
-Os tênis em 3D foram criados por estes autores e publicados no Sketchfab com a licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br).
-
-| Modelo | Autor |
-|---|---|
-| [Nike SB Photoscan](https://sketchfab.com/3d-models/nike-sb-photoscan-2ce1c205c1f94c7db2d1af072e8b75b4) | 3djon |
-| [Air Jordan 1 1985](https://sketchfab.com/3d-models/air-jordan-1-1985-2614cef9a3724ec5852144446fbb726f) | gianpego |
-| [NIKE REACT PRESTO RUNNING SHOES](https://sketchfab.com/3d-models/nike-react-presto-running-shoes-c9b878b60d524413becd63dae298b027) | FletchTech |
-| [LeBron 9 P.S. Elite 'South Beach'](https://sketchfab.com/3d-models/lebron-9-ps-elite-south-beach-71de3b1bf8574744b148f0941f32fbfe) | isthatg |
-| [Air Force](https://sketchfab.com/3d-models/air-force-348c77822bff4de3b6df59839b2fd201) | matousekfoto |
-| [Nike Dunks (Game Ready / 2K PBR)](https://sketchfab.com/3d-models/nike-dunks-game-ready-2k-pbr-d88162d9ac244b0d9a3aaceaefe475fd) | Meerschaum Digital |
-| [Pegasus Trail](https://sketchfab.com/3d-models/pegasus-trail-0938bb5f909f4070ae9281b3e37673f1) | matousekfoto |
-| [Nike Air Zoom Pegasus 36](https://sketchfab.com/3d-models/nike-air-zoom-pegasus-36-00fd99e778c244c3bd3b65f99dad7cb2) | quaz30 |
-| [Nike Air Max 95 Animal](https://sketchfab.com/3d-models/nike-air-max-95-animal-638fc15fedce42c2ac85f1feed724eb0) | arnelubbers |
-
-Os arquivos foram adaptados: malha simplificada, alinhada e recomprimida. As outras cores do Dunk Low são repinturas do mesmo modelo.
 
 ## Quem fez
 
