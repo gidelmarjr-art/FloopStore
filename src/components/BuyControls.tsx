@@ -1,7 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useState } from "react";
-import { sizes, type Product } from "@/data/products";
+import { pairsLeft } from "@/data/inventory";
+import { formatPrice, sizes, type Product } from "@/data/products";
+import { installment, pixPrice, terms } from "@/data/terms";
 import { flyToBag } from "@/lib/flyToBag";
 import { useBag } from "@/store/bag";
 
@@ -11,6 +14,8 @@ export function BuyControls({ product }: { product: Product }) {
   const [size, setSize] = useState<number | null>(null);
   const [error, setError] = useState(false);
   const [status, setStatus] = useState("");
+
+  const left = (value: number) => pairsLeft(product.id, value);
 
   const addToBag = () => {
     if (size === null) {
@@ -24,15 +29,26 @@ export function BuyControls({ product }: { product: Product }) {
 
   return (
     <div>
+      <p className="mb-4 -mt-3 tabular-nums">
+        {terms.installments}x de {formatPrice(installment(product.price))} sem juros, ou{" "}
+        <strong>{formatPrice(pixPrice(product.price))} no Pix</strong>
+      </p>
       <fieldset aria-describedby={error ? `${id}-error` : undefined}>
-        <legend className="mb-2 font-semibold">Tamanho</legend>
+        <legend className="mb-2 flex w-full items-center justify-between font-semibold">
+          Tamanho
+          <Link href="/#medidas" className="press flex min-h-11 items-center underline underline-offset-4">
+            Guia de medidas
+          </Link>
+        </legend>
         <div className="grid grid-cols-7 gap-1.5">
           {sizes.map((value) => (
-            <label key={value} className="size press">
+            <label key={value} className="size press" title={left(value) ? undefined : "Esgotado"}>
               <input
                 type="radio"
                 name={`${id}-size`}
                 className="sr-only"
+                disabled={!left(value)}
+                aria-label={left(value) ? String(value) : `${value}, esgotado`}
                 checked={size === value}
                 onChange={() => {
                   setSize(value);
@@ -53,6 +69,9 @@ export function BuyControls({ product }: { product: Product }) {
       </button>
       <p id={`${id}-error`} role="alert" className="mt-2 min-h-6 font-semibold">
         {error && "Escolha um tamanho primeiro."}
+        {size !== null &&
+          left(size) <= 2 &&
+          (left(size) === 1 ? "Último par neste número." : "Últimos 2 pares neste número.")}
       </p>
       <p role="status" className="sr-only">
         {status}

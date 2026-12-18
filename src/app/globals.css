@@ -353,34 +353,180 @@ label:has(:focus-visible) {
   }
 }
 
-/* Portas da loja: o ângulo acompanha a rolagem, em Doors.tsx */
-.doors {
-  perspective: 1400px;
+/* Pilha de caixas do fim da página, em Boxes.tsx */
+.pile {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.25rem 0.5rem;
 }
-.door {
-  position: absolute;
-  inset-block: 0;
-  display: flex;
-  width: 50%;
+.box {
+  position: relative;
+  aspect-ratio: 2 / 1;
+  transform: translateX(var(--shift));
 }
-.door-left {
-  left: 0;
-  transform: rotateY(70deg);
-  transform-origin: left;
-}
-.door-right {
-  right: 0;
-  transform: rotateY(-70deg);
-  transform-origin: right;
-}
-.door-column {
-  flex: 1;
-  transform: translateY(-14%);
+.box[data-open="true"],
+.box:hover,
+.box:focus-within {
+  z-index: 20 !important;
 }
 @media (max-width: 63.99rem) {
-  .door-column:nth-child(2) {
-    display: none;
+  /* Com número ímpar, uma caixa fica sozinha no alto da pilha. */
+  .box:first-child:nth-last-child(odd) {
+    grid-column: span 2;
+    width: calc(50% - 0.25rem);
+    margin-inline: auto;
   }
+}
+@media (min-width: 64rem) {
+  .pile {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.25rem 0.75rem;
+  }
+}
+.box-link {
+  position: absolute;
+  inset: 0;
+}
+.box-inside {
+  position: absolute;
+  inset: 12% 2% 60%;
+  background: color-mix(in oklab, var(--box) 45%, var(--color-ink));
+}
+.box-front {
+  position: absolute;
+  inset: 24% 1.5% 0;
+  display: flex;
+  align-items: flex-end;
+  background: var(--box);
+}
+.box-label {
+  width: 100%;
+  margin: 0 5% 5%;
+  padding: 0.35rem 0.6rem;
+  background: #fff;
+  font-size: clamp(0.8rem, 1.1vw, 1.05rem);
+  line-height: 1.3;
+}
+.box-lid {
+  position: absolute;
+  inset: 0 0 72%;
+  background: color-mix(in oklab, var(--box) 82%, var(--color-ink));
+  transform-origin: 0% 100%;
+  transition: transform 380ms var(--ease-out);
+}
+.box-shoe {
+  position: absolute;
+  inset: auto 4% 0;
+  width: 92%;
+  transform: translateY(4%) scale(0.9);
+  clip-path: inset(0 0 25% 0);
+  opacity: 0;
+  transition:
+    transform 380ms var(--ease-out),
+    opacity 120ms ease 200ms;
+}
+.box[data-open="true"] .box-lid,
+.box-link:focus-visible .box-lid {
+  transform: translate(-4%, -175%) rotate(-11deg);
+}
+.box[data-open="true"] .box-shoe,
+.box-link:focus-visible .box-shoe {
+  opacity: 1;
+  transform: translateY(-28%);
+  transition:
+    transform 560ms var(--ease-out) 60ms,
+    opacity 80ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .box:hover .box-lid {
+    transform: translate(-4%, -175%) rotate(-11deg);
+  }
+  .box:hover .box-shoe {
+    opacity: 1;
+    transform: translateY(-28%);
+    transition:
+      transform 560ms var(--ease-out) 60ms,
+      opacity 80ms ease;
+  }
+}
+/* Queda com um quique curto, como papelão. */
+@media (prefers-reduced-motion: no-preference) {
+  .pile[data-pile="up"] .box {
+    transform: translate(var(--shift), -110vh) rotate(4deg);
+  }
+  .pile[data-pile="down"] .box {
+    transition: transform 900ms var(--wait-phone)
+      linear(
+        0,
+        0.03 12%,
+        0.13 24%,
+        0.3 36%,
+        0.54 48%,
+        0.84 60%,
+        1 66%,
+        0.965 74%,
+        0.955 78%,
+        0.97 84%,
+        1 91%,
+        0.994 95%,
+        1
+      );
+  }
+  @media (min-width: 64rem) {
+    .pile[data-pile="down"] .box {
+      transition-delay: var(--wait);
+    }
+  }
+}
+
+/* Guia de medidas */
+.guide-shoe {
+  transform-origin: 0 85%;
+  transition: transform 250ms var(--ease-out);
+}
+.slider {
+  appearance: none;
+  height: 2.75rem;
+  background: transparent;
+  cursor: grab;
+}
+.slider::-webkit-slider-runnable-track {
+  height: 0.5rem;
+  background: var(--color-ink);
+}
+.slider::-moz-range-track {
+  height: 0.5rem;
+  background: var(--color-ink);
+}
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 2rem;
+  height: 2.75rem;
+  margin-top: -1.125rem;
+  background: var(--brand);
+}
+.slider::-moz-range-thumb {
+  width: 2rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--brand);
+}
+
+/* Filtros da loja */
+.option {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.6rem;
+  padding-inline: 0.75rem;
+  background: #efedee;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.option[aria-pressed="true"] {
+  background: var(--color-ink);
+  color: #fff;
 }
 
 /* Escolha pelo chão */
@@ -459,6 +605,12 @@ label:has(:focus-visible) {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
+.size:has(:disabled) {
+  background: transparent;
+  text-decoration: line-through;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
 .size:has(:checked) {
   background: var(--color-ink);
   color: #fff;
@@ -479,7 +631,10 @@ label:has(:focus-visible) {
     text-decoration: underline;
     text-underline-offset: 6px;
   }
-  .size:not(:has(:checked)):hover {
+  .option[aria-pressed="false"]:hover {
+    background: #dedbdc;
+  }
+  .size:not(:has(:checked), :has(:disabled)):hover {
     background: rgb(255 255 255 / 0.55);
   }
 }
@@ -533,6 +688,9 @@ label:has(:focus-visible) {
   .chapter[data-active="true"],
   .next-image,
   .tile-image,
+  .box-lid,
+  .box-shoe,
+  .guide-shoe,
   .place,
   .stepper,
   .ruler,

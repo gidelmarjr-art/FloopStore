@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { terms } from "@/data/terms";
 import { prefersReducedMotion } from "@/lib/useReducedMotion";
 
-/** Condições de exemplo: troque pelas reais antes de vender. */
 const promises = [
   "Tênis originais",
   "Nota fiscal em todo pedido",
-  "Troca em até 30 dias",
-  "Frete grátis acima de R$ 900",
+  `Troca em até ${terms.exchangeDays} dias`,
+  `${terms.installments}x sem juros`,
+  `Frete grátis a partir de R$ ${terms.freeShipping}`,
 ];
 
 /** Faixa que corre com a rolagem. Parada, continua legível. */

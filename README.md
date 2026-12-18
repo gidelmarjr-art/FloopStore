@@ -23,7 +23,7 @@ npm run dev
 
 ## Antes de vender de verdade
 
-As condições em `Strip.tsx` e `src/data/support.ts` (contato, frete, prazos, pagamento, troca), os preços e a originalidade são exemplos. Não há pagamento.
+As condições em `src/data/terms.ts` (frete, parcelas, Pix, troca) e `src/data/support.ts` (contato, prazos, respostas), o estoque em `src/data/inventory.ts`, os preços e a originalidade são exemplos. Não há pagamento.
 
 ## Créditos
 

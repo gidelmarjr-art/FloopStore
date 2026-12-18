@@ -1,0 +1,57 @@
+import { sizes } from "./products";
+
+/** Pares de EXEMPLO em estoque, do 37 ao 43. Troque pelo estoque real antes de vender. */
+const stock: Record<string, number[]> = {
+  dunksb: [0, 2, 4, 6, 5, 3, 0],
+  jordan1: [1, 3, 5, 0, 6, 4, 2],
+  presto: [4, 4, 0, 5, 3, 0, 1],
+  lebron9: [0, 0, 2, 3, 4, 2, 2],
+  airforce: [6, 8, 9, 7, 8, 6, 4],
+  dunkverde: [3, 0, 5, 4, 2, 1, 0],
+  pegasustrail: [0, 3, 4, 5, 4, 3, 2],
+  pegasus36: [5, 6, 4, 2, 0, 3, 3],
+  airmax95: [0, 1, 2, 0, 3, 2, 1],
+  dunkpreto: [8, 9, 12, 10, 9, 7, 5],
+  dunkcinza: [4, 5, 6, 6, 3, 0, 2],
+  dunkmarinho: [0, 4, 5, 7, 6, 4, 3],
+  dunkrosa: [7, 6, 5, 3, 1, 0, 0],
+  dunktrigo: [2, 3, 0, 4, 4, 3, 1],
+  dunkverdeamarelo: [1, 2, 4, 5, 0, 3, 2],
+};
+
+export const pairsLeft = (id: string, size: number) => stock[id]?.[sizes.indexOf(size)] ?? 0;
+export const sizesInStock = (id: string) => sizes.filter((size) => pairsLeft(id, size) > 0);
+
+/** Cores principais de cada modelo, para o filtro da loja. */
+export const palette: Record<string, string> = {
+  Preto: "#1b1718",
+  Branco: "#ffffff",
+  Cinza: "#9a9da1",
+  Azul: "#3c5fa8",
+  Verde: "#2f7d4f",
+  Amarelo: "#f2c230",
+  Laranja: "#ee7b30",
+  Vermelho: "#b3202c",
+  Rosa: "#e58bc6",
+  Marrom: "#a9793f",
+};
+
+const colors: Record<string, string[]> = {
+  dunksb: ["Verde", "Marrom", "Laranja"],
+  jordan1: ["Vermelho", "Preto", "Branco"],
+  presto: ["Preto", "Amarelo"],
+  lebron9: ["Cinza", "Rosa", "Verde"],
+  airforce: ["Cinza", "Preto", "Verde"],
+  dunkverde: ["Verde", "Marrom", "Laranja"],
+  pegasustrail: ["Azul", "Laranja", "Vermelho"],
+  pegasus36: ["Cinza", "Laranja"],
+  airmax95: ["Marrom", "Vermelho", "Branco"],
+  dunkpreto: ["Preto", "Branco"],
+  dunkcinza: ["Cinza", "Branco"],
+  dunkmarinho: ["Azul", "Branco"],
+  dunkrosa: ["Rosa", "Branco"],
+  dunktrigo: ["Marrom"],
+  dunkverdeamarelo: ["Verde", "Amarelo", "Branco"],
+};
+
+export const colorsOf = (id: string) => colors[id] ?? [];

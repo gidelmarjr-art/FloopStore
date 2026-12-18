@@ -3,11 +3,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { MouseEvent } from "react";
-import { formatPrice, type Product } from "@/data/products";
+import { sizesInStock } from "@/data/inventory";
+import { formatPrice, sizes, type Product } from "@/data/products";
+import { installment, pixPrice, terms } from "@/data/terms";
 import { motion } from "@/lib/motion";
 
 /** Cartão de produto. O tênis 3D parte da imagem clicada e viaja até a página dele. */
 export function ProductCard({ product, eager = false }: { product: Product; eager?: boolean }) {
+  const available = sizesInStock(product.id);
+  const missing = sizes.filter((size) => !available.includes(size));
+
   const onOpen = (event: MouseEvent<HTMLAnchorElement>) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey) return;
     motion.origin = event.currentTarget.querySelector("img")!.getBoundingClientRect();
@@ -16,7 +21,7 @@ export function ProductCard({ product, eager = false }: { product: Product; eage
   return (
     <Link href={`/tenis/${product.id}`} className="tile block" onClick={onOpen}>
       <span
-        className="grid aspect-square place-items-center overflow-hidden lg:aspect-[5/4]"
+        className="relative grid aspect-square place-items-center overflow-hidden lg:aspect-[5/4]"
         style={{ background: product.ground }}
       >
         <Image
@@ -28,13 +33,29 @@ export function ProductCard({ product, eager = false }: { product: Product; eage
           loading={eager ? "eager" : "lazy"}
           className="tile-image w-[88%]"
         />
+        {product.price >= terms.freeShipping && (
+          <span className="absolute top-0 left-0 bg-white px-2.5 py-1.5 text-sm font-bold">Frete grátis</span>
+        )}
       </span>
-      <span className="mt-3 block font-bold lg:text-xl">{product.name}</span>
-      <span className="block text-sm lg:text-base">
+      <span className="mt-3 block leading-tight font-bold lg:text-xl">{product.name}</span>
+      <span className="mt-0.5 block text-sm lg:text-base">
         {product.category}
         {product.favorite && ", favorito da casa"}
       </span>
-      <span className="mt-1 block font-semibold tabular-nums">{formatPrice(product.price)}</span>
+      <span className="mt-2 block text-lg font-extrabold tabular-nums lg:text-xl">
+        {formatPrice(product.price)}
+      </span>
+      <span className="block text-sm tabular-nums lg:text-base">
+        {terms.installments}x de {formatPrice(installment(product.price))} sem juros
+      </span>
+      <span className="block text-sm font-semibold text-[#14693f] tabular-nums lg:text-base">
+        {formatPrice(pixPrice(product.price))} no Pix
+      </span>
+      <span className="mt-1 block text-sm tabular-nums lg:text-base">
+        {missing.length === 0
+          ? `Todos os números, do ${sizes[0]} ao ${sizes.at(-1)}`
+          : `Números ${available.join(", ")}`}
+      </span>
     </Link>
   );
 }

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { Price } from "./Price";
 import { formatPrice, products } from "@/data/products";
+import { installment, terms } from "@/data/terms";
 import { useBag } from "@/store/bag";
 
 export function BagDrawer() {
@@ -97,6 +98,14 @@ export function BagDrawer() {
               <p className="flex justify-between text-xl font-bold">
                 <span>Total</span>
                 <Price value={total} />
+              </p>
+              <p className="text-right tabular-nums">
+                ou {terms.installments}x de {formatPrice(installment(total))} sem juros
+              </p>
+              <p className="mt-2 font-semibold">
+                {total >= terms.freeShipping
+                  ? "Seu frete é grátis."
+                  : `Faltam ${formatPrice(terms.freeShipping - total)} para o frete grátis.`}
               </p>
               <p className="mt-2">Loja fictícia: o pedido termina aqui, sem pagamento.</p>
             </div>

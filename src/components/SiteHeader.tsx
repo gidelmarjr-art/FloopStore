@@ -5,6 +5,8 @@ import { Logo } from "./Logo";
 const links = [
   { href: "/#favoritos", label: "Favoritos" },
   { href: "/#dunk", label: "Dunk" },
+  { href: "/#medidas", label: "Medidas" },
+  { href: "/#duvidas", label: "Dúvidas" },
   { href: "/loja", label: "Loja" },
 ];
 

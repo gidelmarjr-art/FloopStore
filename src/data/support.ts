@@ -76,7 +76,8 @@ export const questions: Question[] = [
   {
     topic: "Entrega",
     question: "Quanto custa o frete?",
-    answer: "Nada em pedidos acima de R$ 900. Abaixo disso, o valor depende do CEP e aparece antes de pagar.",
+    answer:
+      "Nada em pedidos a partir de R$ 900. Abaixo disso, o valor depende do CEP e aparece antes de pagar.",
   },
   {
     topic: "Entrega",
@@ -99,7 +100,7 @@ export const questions: Question[] = [
     question: "Quais são as formas de pagamento?",
     answer: "Você escolhe na hora de fechar o pedido:",
     list: [
-      "Pix, com confirmação na hora",
+      "Pix, com 5% de desconto e confirmação na hora",
       "cartão de crédito, em até 10 vezes sem juros",
       "boleto, que leva até 2 dias úteis para cair",
     ],

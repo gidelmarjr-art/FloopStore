@@ -18,7 +18,7 @@ export function UnderThousand() {
     });
 
   return (
-    <section className="py-20 lg:py-32">
+    <section className="pb-20 lg:pb-32">
       <div className="reveal flex items-end justify-between gap-4 px-5 lg:px-8">
         <h2 className="text-4xl leading-none font-extrabold tracking-tight lg:text-7xl">Até R$ 1.000</h2>
         <div className="-mr-3 hidden sm:flex">
