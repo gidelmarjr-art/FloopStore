@@ -22,7 +22,7 @@ O projeto foi criado para portfólio, com 42 tênis da Nike e da Vans em 3D, ani
 
 Dez tênis em um arco 3D que gira com o arraste ou com as setas. A cor da página e o nome ao fundo mudam com o modelo do centro.
 
-<img src="docs/imagens/favoritos.jpg" alt="Favoritos da casa: tênis em arco, com o SB Dunk no centro e o nome dele em letras grandes ao fundo" width="100%">
+<img src="docs/imagens/favoritos.jpg" alt="Favoritos da casa: tênis em arco, com o Vans Old Skool preto e branco no centro e o nome dele em letras grandes ao fundo" width="100%">
 
 ## A página do tênis
 

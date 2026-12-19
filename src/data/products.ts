@@ -37,7 +37,7 @@ const catalog: Product[] = [
     summary: "Verde, marrom e grafismos coloridos",
     description: "Cadarço verde, costura laranja e um desenho diferente em cada lado.",
     price: 1299.9,
-    favorite: 1,
+    favorite: 2,
     model: "/models/dunksb.glb",
     image: "/images/renders/dunksb.webp",
     ground: "#9dbb6d",
@@ -75,7 +75,7 @@ const catalog: Product[] = [
     summary: "Vinho, branco e preto",
     description: "Cano alto com jeito de tênis guardado desde 1985.",
     price: 1399.9,
-    favorite: 2,
+    favorite: 3,
     model: "/models/jordan1.glb",
     image: "/images/renders/jordan1.webp",
     ground: "#e5695e",
@@ -771,7 +771,7 @@ const skoolColors: Colorway[] = [
     summary: "Preto com faixa branca",
     description: "O clássico da Vans. Combina com tudo e nunca sai de cena.",
     price: 499.9,
-    favorite: 3,
+    favorite: 1,
     ground: "#8cc0e0",
     details: {
       upper: {
