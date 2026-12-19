@@ -150,6 +150,7 @@ const catalog: Product[] = [
     name: "Nike Air Force 1",
     word: "Force 1",
     category: "Lifestyle",
+    color: "Camuflado",
     summary: "Camuflado cinza com verde-limão",
     description: "O clássico de sola grossa, com palmilha verde-limão.",
     price: 899.9,
@@ -537,6 +538,79 @@ const jordanColors: Colorway[] = [
   },
 ];
 
+const forceColors: Colorway[] = [
+  {
+    id: "airforcebranco",
+    color: "Todo branco",
+    summary: "Branco da sola ao cadarço",
+    description: "O Air Force mais conhecido de todos, branco por inteiro.",
+    price: 799.9,
+    ground: "#6fa8d6",
+    details: {
+      upper: { title: "Couro liso", text: "Sem estampa, com furinhos no bico e o swoosh no mesmo branco." },
+      inside: { title: "Claro por dentro", text: "Forro, língua e palmilha seguem a cor de fora." },
+      heel: { title: "Calcanhar branco", text: "A costura marca o painel, sem mudar de cor." },
+      sole: { title: "Sola branca", text: "Dois desenhos circulares, um sob cada apoio do pé." },
+    },
+  },
+  {
+    id: "airforcepreto",
+    color: "Todo preto",
+    summary: "Preto da sola ao cadarço",
+    description: "Uma cor só, do cadarço à borracha. Vai com tudo.",
+    price: 799.9,
+    ground: "#e9a13b",
+    details: {
+      upper: { title: "Preto liso", text: "O swoosh aparece só pelo relevo, na mesma cor do couro." },
+      inside: { title: "Forro preto", text: "A palmilha também é escura, com a marca Nike." },
+      heel: { title: "Calcanhar preto", text: "O painel acompanha o resto, sem contraste." },
+      sole: { title: "Sola preta", text: "Os círculos do Air Force continuam ali, em preto." },
+    },
+  },
+  {
+    id: "airforcetrigo",
+    color: "Trigo",
+    summary: "Caramelo com sola de borracha",
+    description: "Tom de bota de trabalho no formato do Air Force.",
+    price: 949.9,
+    ground: "#8fb3a3",
+    details: {
+      upper: { title: "Caramelo por inteiro", text: "Couro, swoosh e cadarço no mesmo tom quente." },
+      inside: { title: "Forro marrom", text: "Um tom mais fechado por dentro e na palmilha." },
+      heel: { title: "Calcanhar caramelo", text: "Um pouco mais escuro do que a lateral." },
+      sole: { title: "Borracha natural", text: "Marrom do contorno até os dois círculos da sola." },
+    },
+  },
+  {
+    id: "airforcevermelho",
+    color: "Branco e vermelho",
+    summary: "Branco com swoosh vermelho",
+    description: "Base branca com vermelho no swoosh, no calcanhar e na palmilha.",
+    price: 849.9,
+    ground: "#f0b7a4",
+    details: {
+      upper: { title: "Swoosh vermelho", text: "A única cor da lateral, sobre couro branco liso." },
+      inside: { title: "Palmilha vermelha", text: "Forro claro, com a cor do swoosh sob o pé." },
+      heel: { title: "Vermelho atrás", text: "O painel do calcanhar repete a cor do swoosh." },
+      sole: { title: "Sola branca", text: "Dois desenhos circulares, um sob cada apoio do pé." },
+    },
+  },
+  {
+    id: "airforceverde",
+    color: "Verde e creme",
+    summary: "Verde-escuro com swoosh creme",
+    description: "Verde fechado no couro, com swoosh, cadarço e sola em creme.",
+    price: 899.9,
+    ground: "#e3c56c",
+    details: {
+      upper: { title: "Swoosh creme", text: "Contrasta com o verde-escuro e combina com o cadarço." },
+      inside: { title: "Palmilha creme", text: "O forro continua verde, do colarinho à língua." },
+      heel: { title: "Calcanhar verde", text: "Segue o tom do couro, sobre a sola clara." },
+      sole: { title: "Sola creme", text: "Dois desenhos circulares, um sob cada apoio do pé." },
+    },
+  },
+];
+
 /** Cada cor herda do modelo original a forma, o uso e o crédito. */
 const repaint = (baseId: string, name: string, colors: Colorway[]): Product[] => {
   const { word, category, credit } = catalog.find(({ id }) => id === baseId)!;
@@ -554,6 +628,7 @@ const repaint = (baseId: string, name: string, colors: Colorway[]): Product[] =>
 catalog.push(
   ...repaint("dunkverde", "Nike Dunk Low", dunkColors),
   ...repaint("jordan1", "Air Jordan 1 High", jordanColors),
+  ...repaint("airforce", "Nike Air Force 1", forceColors),
 );
 
 export const favorites = catalog.filter((product) => product.favorite);

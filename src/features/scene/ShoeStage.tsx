@@ -30,7 +30,7 @@ const POSES: Pose[] = [
   { yaw: -0.95, pitch: 1.12, wide: { x: -0.2, y: 0.02, size: 0.6 }, narrow: { x: 0, y: -0.14, size: 1 } },
   { yaw: 1.2, pitch: 0.2, wide: { x: 0.2, y: -0.02, size: 0.72 }, narrow: { x: 0, y: -0.14, size: 1.2 } },
   { yaw: -0.4, pitch: -1.32, wide: { x: -0.19, y: 0, size: 0.56 }, narrow: { x: 0, y: -0.14, size: 0.95 } },
-  { yaw: -0.5, pitch: 0.16, wide: { x: -0.18, y: 0, size: 0.5 }, narrow: { x: 0, y: -0.2, size: 0.76 } },
+  { yaw: -0.5, pitch: 0.16, wide: { x: -0.2, y: 0, size: 0.48 }, narrow: { x: 0, y: -0.2, size: 0.76 } },
 ];
 
 /** Troca de cor: o tênis dá uma volta, em segundos, e muda quando está girando mais rápido. */
