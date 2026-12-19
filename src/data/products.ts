@@ -260,6 +260,7 @@ const catalog: Product[] = [
     name: "Nike Air Max 95",
     word: "Max 95",
     category: "Lifestyle",
+    color: "Estampa animal",
     summary: "Estampa animal com cadarço vermelho",
     description: "Camadas de estampas diferentes sobre as bolhas de ar aparentes.",
     price: 1499.9,
@@ -611,6 +612,86 @@ const forceColors: Colorway[] = [
   },
 ];
 
+/** Outras cores do Air Max 95: as estampas viram faixas lisas, em degradê. */
+const maxColors: Colorway[] = [
+  {
+    id: "airmax95limao",
+    color: "Cinza e limão",
+    summary: "Degradê de cinza com verde-limão",
+    description: "Do grafite ao quase branco, com o limão nas bolhas e nos passadores.",
+    price: 1399.9,
+    ground: "#8f9fb3",
+    details: {
+      upper: {
+        title: "Cinza em degradê",
+        text: "Cada faixa da lateral é um tom mais clara do que a de baixo.",
+      },
+      inside: { title: "Passadores limão", text: "Seguram o cadarço claro, sobre a língua grafite." },
+      heel: { title: "Ar em limão", text: "A bolha aparece acesa na entressola preta, abaixo do logo." },
+      sole: { title: "Janela limão", text: "A câmara de ar também aparece no meio da sola preta." },
+    },
+  },
+  {
+    id: "airmax95preto",
+    color: "Todo preto",
+    summary: "Preto da sola ao cadarço",
+    description: "Uma cor só. As faixas aparecem pelo relevo e pela costura.",
+    price: 1299.9,
+    ground: "#e0785a",
+    details: {
+      upper: { title: "Faixas no relevo", text: "As ondas da lateral continuam ali, sem mudar de cor." },
+      inside: { title: "Preto por dentro", text: "Forro, língua e cadarço seguem a cor de fora." },
+      heel: { title: "Ar fumê", text: "A bolha é cinza-escura, e o logo aparece em cinza." },
+      sole: { title: "Sola preta", text: "A câmara de ar fumê aparece no meio da borracha." },
+    },
+  },
+  {
+    id: "airmax95azul",
+    color: "Azul",
+    summary: "Degradê de azul com sola clara",
+    description: "Do marinho ao azul quase branco, sobre entressola branca.",
+    price: 1349.9,
+    ground: "#f0c274",
+    details: {
+      upper: { title: "Azul em degradê", text: "O marinho fica embaixo e clareia até o painel do cadarço." },
+      inside: {
+        title: "Forro marinho",
+        text: "Cadarço branco e língua clara, com passadores escuros.",
+      },
+      heel: { title: "Ar azul", text: "Bolha azul na entressola branca, com o logo claro no marinho." },
+      sole: { title: "Sola marinho", text: "A câmara de ar azul aparece no meio da borracha." },
+    },
+  },
+  {
+    id: "airmax95vermelho",
+    color: "Preto e vermelho",
+    summary: "Do preto ao vermelho, faixa por faixa",
+    description: "Começa preto perto da sola e termina vermelho em volta do cadarço.",
+    price: 1399.9,
+    ground: "#b9c4cb",
+    details: {
+      upper: { title: "Vermelho em degradê", text: "Passa pelo vinho antes de chegar ao painel vermelho." },
+      inside: { title: "Forro preto", text: "Cadarço e língua pretos, com passadores vermelhos." },
+      heel: { title: "Ar vermelho", text: "A bolha acende a entressola preta, abaixo do logo branco." },
+      sole: { title: "Sola vermelha", text: "A borracha e a câmara de ar seguem a cor do painel." },
+    },
+  },
+  {
+    id: "airmax95laranja",
+    color: "Branco e laranja",
+    summary: "Cinza-claro e branco com laranja",
+    description: "Faixas claras com laranja nas bolhas, nos passadores e na sola.",
+    price: 1349.9,
+    ground: "#7fb8b4",
+    details: {
+      upper: { title: "Tons claros", text: "Do cinza ao branco, com a costura marcando cada faixa." },
+      inside: { title: "Passadores laranja", text: "Seguram o cadarço branco, sobre língua e forro claros." },
+      heel: { title: "Ar laranja", text: "A cor da bolha volta no logo do calcanhar." },
+      sole: { title: "Sola laranja", text: "Borracha e câmara de ar na mesma cor." },
+    },
+  },
+];
+
 /** Cada cor herda do modelo original a forma, o uso e o crédito. */
 const repaint = (baseId: string, name: string, colors: Colorway[]): Product[] => {
   const { word, category, credit } = catalog.find(({ id }) => id === baseId)!;
@@ -629,6 +710,7 @@ catalog.push(
   ...repaint("dunkverde", "Nike Dunk Low", dunkColors),
   ...repaint("jordan1", "Air Jordan 1 High", jordanColors),
   ...repaint("airforce", "Nike Air Force 1", forceColors),
+  ...repaint("airmax95", "Nike Air Max 95", maxColors),
 );
 
 export const favorites = catalog.filter((product) => product.favorite);

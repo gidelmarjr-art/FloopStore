@@ -32,6 +32,11 @@ const stock: Record<string, number[]> = {
   airforcetrigo: [0, 2, 4, 5, 3, 2, 1],
   airforcevermelho: [4, 5, 0, 6, 5, 3, 0],
   airforceverde: [2, 3, 5, 4, 0, 2, 1],
+  airmax95limao: [1, 3, 4, 6, 5, 2, 0],
+  airmax95preto: [5, 6, 8, 7, 6, 4, 3],
+  airmax95azul: [0, 2, 4, 3, 5, 1, 2],
+  airmax95vermelho: [3, 0, 2, 5, 4, 3, 1],
+  airmax95laranja: [2, 4, 3, 0, 3, 2, 0],
 };
 
 export const pairsLeft = (id: string, size: number) => stock[id]?.[sizes.indexOf(size)] ?? 0;
@@ -82,6 +87,11 @@ const colors: Record<string, string[]> = {
   airforcetrigo: ["Marrom"],
   airforcevermelho: ["Vermelho", "Branco"],
   airforceverde: ["Verde", "Branco"],
+  airmax95limao: ["Cinza", "Verde"],
+  airmax95preto: ["Preto"],
+  airmax95azul: ["Azul", "Branco"],
+  airmax95vermelho: ["Vermelho", "Preto"],
+  airmax95laranja: ["Branco", "Laranja", "Cinza"],
 };
 
 export const colorsOf = (id: string) => colors[id] ?? [];
