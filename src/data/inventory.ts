@@ -37,6 +37,13 @@ const stock: Record<string, number[]> = {
   airmax95azul: [0, 2, 4, 3, 5, 1, 2],
   airmax95vermelho: [3, 0, 2, 5, 4, 3, 1],
   airmax95laranja: [2, 4, 3, 0, 3, 2, 0],
+  oldskool: [4, 7, 8, 9, 6, 5, 2],
+  oldskoolpreto: [6, 8, 9, 9, 7, 6, 4],
+  oldskoolxadrez: [3, 4, 5, 2, 0, 3, 1],
+  oldskoolbranco: [0, 2, 0, 4, 3, 0, 2],
+  oldskooltodopreto: [4, 5, 6, 3, 2, 0, 0],
+  oldskoolcinza: [0, 0, 3, 4, 5, 2, 1],
+  slipon: [5, 6, 4, 7, 3, 0, 1],
 };
 
 export const pairsLeft = (id: string, size: number) => stock[id]?.[sizes.indexOf(size)] ?? 0;
@@ -92,6 +99,13 @@ const colors: Record<string, string[]> = {
   airmax95azul: ["Azul", "Branco"],
   airmax95vermelho: ["Vermelho", "Preto"],
   airmax95laranja: ["Branco", "Laranja", "Cinza"],
+  oldskool: ["Azul", "Branco"],
+  oldskoolpreto: ["Preto", "Branco"],
+  oldskoolxadrez: ["Preto", "Branco", "Cinza"],
+  oldskoolbranco: ["Branco"],
+  oldskooltodopreto: ["Preto"],
+  oldskoolcinza: ["Cinza", "Preto", "Branco"],
+  slipon: ["Preto", "Branco"],
 };
 
 export const colorsOf = (id: string) => colors[id] ?? [];

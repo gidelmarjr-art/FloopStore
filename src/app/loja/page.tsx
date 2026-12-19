@@ -10,7 +10,7 @@ import { products } from "@/data/products";
 
 export const metadata: Metadata = {
   title: "Loja",
-  description: "Todos os tênis da FloopStore, com filtro por número, cor, uso e preço.",
+  description: "Todos os tênis da FloopStore, com filtro por marca, número, cor, uso e preço.",
 };
 
 export default function ShopPage() {

@@ -68,7 +68,7 @@ export function SiteFooter() {
       <div className="mt-12">
         <div className="text-sm">
           <p className="max-w-xl text-base">
-            A FloopStore é uma loja fictícia, criada para portfólio e sem vínculo com a Nike. Preços, prazos e condições são ilustrativos, e nenhuma compra é cobrada.
+            A FloopStore é uma loja fictícia, criada para portfólio e sem vínculo com a Nike ou a Vans. Preços, prazos e condições são ilustrativos, e nenhuma compra é cobrada.
           </p>
         </div>
       </div>

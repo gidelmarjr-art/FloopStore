@@ -9,7 +9,7 @@ import { products } from "@/data/products";
 const ALL = [
   { category: "Lifestyle", name: "Rua", text: "Clássicos para todo dia, do camuflado à estampa animal." },
   { category: "Basquete", name: "Quadra", text: "Cano alto, colarinho acolchoado e cadarço rosa." },
-  { category: "Skate", name: "Pista", text: "Cano baixo e sola com círculos para girar." },
+  { category: "Skate", name: "Pista", text: "Cano baixo e sola feita para firmar o pé na prancha." },
   { category: "Corrida", name: "Asfalto", text: "Malha, cadarço leve e sola cheia de recortes." },
   { category: "Trilha", name: "Terra", text: "Garras vermelhas em toda a sola, até a ponta." },
 ];

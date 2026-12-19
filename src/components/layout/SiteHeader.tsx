@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { products, sizes } from "@/data/products";
+import { brands, products, sizes } from "@/data/products";
 import { support } from "@/data/support";
 import { terms } from "@/data/terms";
 import { BagButton } from "@/features/bag/BagButton";
@@ -46,7 +46,7 @@ function Search({ className = "", onDone }: { className?: string; onDone: () => 
         type="search"
         name="busca"
         aria-label="Buscar tênis"
-        placeholder="Buscar modelo, uso ou cor"
+        placeholder="Buscar marca, modelo ou cor"
         className="field text-ink pr-14"
       />
       <button
@@ -218,7 +218,22 @@ export function SiteHeader({
               </li>
             ))}
           </ul>
-          <div className="grid grid-cols-2 gap-x-6 gap-y-7 lg:grid-cols-[1fr_1fr_1.3fr_1.3fr] lg:gap-x-10">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-7 lg:grid-cols-[0.6fr_1fr_1fr_1.3fr_1.3fr] lg:gap-x-10">
+            <div className="col-span-2 lg:col-span-1">
+              <h2 className="text-lg font-bold">Por marca</h2>
+              <ul className="mt-1 grid grid-cols-2 gap-x-6 lg:block">
+                {brands.map((brand) => (
+                  <li key={brand}>
+                    <Link
+                      href={`/loja?marca=${brand}`}
+                      className="nav press flex min-h-11 w-fit items-center"
+                    >
+                      {brand}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
             <div>
               <h2 className="text-lg font-bold">Por uso</h2>
               <ul className="mt-1">

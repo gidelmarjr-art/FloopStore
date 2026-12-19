@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { colorsOf, pairsLeft, palette } from "@/data/inventory";
-import { products, sizes, type Product } from "@/data/products";
+import { brands, products, sizes, type Product } from "@/data/products";
 import { pixPrice, terms } from "@/data/terms";
 import { useStage } from "@/features/scene/store";
 import { ProductCard } from "./ProductCard";
@@ -34,6 +34,7 @@ const orders: Record<string, { label: string; compare?: (a: Product, b: Product)
 
 /** Cada filtro tem o próprio nome no endereço da página. */
 const tests = {
+  marca: (product: Product, value: string) => product.brand === value,
   categoria: (product: Product, value: string) => product.category === value,
   numero: (product: Product, value: string) => pairsLeft(product.id, Number(value)) > 0,
   cor: (product: Product, value: string) => colorsOf(product.id).includes(value),
@@ -49,7 +50,14 @@ function find(chosen: Chosen) {
     .filter(Boolean);
   const found = products.filter((product) => {
     const text = normalize(
-      [product.name, product.word, product.category, product.summary, ...colorsOf(product.id)].join(" "),
+      [
+        product.brand,
+        product.name,
+        product.word,
+        product.category,
+        product.summary,
+        ...colorsOf(product.id),
+      ].join(" "),
     );
     return (
       filters.every((key) => !chosen[key] || tests[key](product, chosen[key])) &&
@@ -97,7 +105,7 @@ export function Shop({ chosen = {} }: { chosen?: Chosen }) {
     }
     window.history.replaceState(null, "", params.size ? `?${params}` : window.location.pathname);
   };
-  const clear = () => set({ busca: "", categoria: "", numero: "", cor: "", preco: "" });
+  const clear = () => set({ busca: "", marca: "", categoria: "", numero: "", cor: "", preco: "" });
 
   // Quantos tênis sobram se esta opção entrar, mantendo os outros filtros.
   const count = (key: Filter, value: string) => find({ ...chosen, [key]: value }).length;
@@ -138,6 +146,11 @@ export function Shop({ chosen = {} }: { chosen?: Chosen }) {
           {active.length > 0 && ` (${active.length})`}
         </button>
         <div id="filtros" className={`gap-6 ${showFilters ? "mt-5 grid" : "hidden"} lg:grid`}>
+          <Group title="Marca">
+            <div className="grid grid-cols-2 gap-1.5">
+              {brands.map((item) => option("marca", item, withCount("marca", item, item)))}
+            </div>
+          </Group>
           <Group title="Uso">
             <div className="grid grid-cols-2 gap-1.5 lg:grid-cols-1">
               {categories.map((item) => option("categoria", item, withCount("categoria", item, item)))}
@@ -194,7 +207,7 @@ export function Shop({ chosen = {} }: { chosen?: Chosen }) {
               type="search"
               className="field"
               value={chosen.busca ?? ""}
-              placeholder="Modelo, uso ou cor"
+              placeholder="Marca, modelo ou cor"
               onChange={(event) => set({ busca: event.target.value })}
             />
           </label>

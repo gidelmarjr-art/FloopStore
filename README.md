@@ -16,11 +16,11 @@
 
 Comprar tênis pela internet costuma ser olhar fotos paradas. Na FloopStore, o tênis é o centro da página: ele gira, se aproxima e mostra cada lado antes da escolha do número.
 
-O projeto foi criado para portfólio, com 35 tênis da Nike em 3D, animações próprias e o caminho completo de uma loja, da vitrine até a sacola.
+O projeto foi criado para portfólio, com 42 tênis da Nike e da Vans em 3D, animações próprias e o caminho completo de uma loja, da vitrine até a sacola.
 
 ## Favoritos da casa
 
-Nove tênis em um arco 3D que gira com o arraste ou com as setas. A cor da página e o nome ao fundo mudam com o modelo do centro.
+Dez tênis em um arco 3D que gira com o arraste ou com as setas. A cor da página e o nome ao fundo mudam com o modelo do centro.
 
 <img src="docs/imagens/favoritos.jpg" alt="Favoritos da casa: tênis em arco, com o SB Dunk no centro e o nome dele em letras grandes ao fundo" width="100%">
 
@@ -41,7 +41,7 @@ Conforme a página desce, a câmera passa pelos detalhes. No fim, ficam o preço
 
 ## A loja
 
-Todos os modelos em um só lugar, com filtros por uso, número, cor e preço. O menu do topo leva direto à loja já filtrada.
+Todos os modelos em um só lugar, com filtros por marca, uso, número, cor e preço. O menu do topo leva direto à loja já filtrada.
 
 <table>
   <tr>
@@ -83,8 +83,8 @@ No fim da página, um campo com o capim balançando ao vento convida a entrar na
 ## Funcionalidades
 
 - **Tênis em 3D:** uma única cena acompanha a navegação, então o modelo vai da vitrine à página dele sem corte.
-- **Escolha de cores:** o Dunk Low, o Air Jordan 1, o Air Force 1 e o Air Max 95 trocam de cor na própria página, em 3D. Preço, textos, estoque e endereço acompanham, e cada cor tem o próprio link.
-- **Busca e filtros:** por modelo, uso, número, cor e preço. Os filtros ficam no endereço, e o link pode ser compartilhado.
+- **Escolha de cores:** o Dunk Low, o Air Jordan 1, o Air Force 1, o Air Max 95 e o Old Skool trocam de cor na própria página, em 3D. Preço, textos, estoque e endereço acompanham, e cada cor tem o próprio link.
+- **Busca e filtros:** por marca, modelo, uso, número, cor e preço. Os filtros ficam no endereço, e o link pode ser compartilhado.
 - **Guia de medidas:** o comprimento do pé em centímetros vira um número, com atalho para os tênis disponíveis nele.
 - **Sacola:** quantidade, total, parcelas e quanto falta para o frete grátis.
 - **Condições à vista:** valor parcelado, desconto no Pix e números esgotados antes de abrir o tênis ou comprar.
@@ -130,10 +130,17 @@ public/
 docs/imagens/           imagens deste README
 ```
 
+## Créditos dos modelos da Vans
+
+Publicados no Sketchfab com a licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br) e adaptados para o site.
+
+- **Old Skool:** [Unused Blue Vans Shoe](https://sketchfab.com/3d-models/unused-blue-vans-shoe-96baa4684df7415ba8ba87d39bd1c2ee), de Lassi Kaukonen
+- **Slip-On:** [VANS](https://sketchfab.com/3d-models/vans-313d09bb6e114e2191ef31a7966c5a24), de PlatonDebik
+
 ## Quem fez
 
 Criado e desenvolvido por **Gidelmar Júnior**.
 
 **[Conheça meu portfólio](https://www.gidelmarjr.dev/)**
 
-<sub>A FloopStore é fictícia e não tem vínculo com a Nike. Preços, estoque, prazos e condições são exemplos, e nenhuma compra é cobrada.</sub>
+<sub>A FloopStore é fictícia e não tem vínculo com a Nike ou a Vans. Preços, estoque, prazos e condições são exemplos, e nenhuma compra é cobrada.</sub>

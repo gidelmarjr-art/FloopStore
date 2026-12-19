@@ -1,5 +1,6 @@
 export type Product = {
   id: string;
+  brand: "Nike" | "Vans";
   name: string;
   /** Versão curta, usada no letreiro gigante */
   word: string;
@@ -12,8 +13,8 @@ export type Product = {
   description: string;
   /** Valor ilustrativo */
   price: number;
-  /** Aparece no arco "Os favoritos da casa". Sem isso, fica só na Loja */
-  favorite?: boolean;
+  /** Lugar no arco "Os favoritos da casa". Sem isso, fica só na Loja */
+  favorite?: number;
   /** Arquivo .glb em /public/models, com o bico apontando para +X */
   model: string;
   /** Render estático usado no seletor e na sacola */
@@ -29,13 +30,14 @@ export type Product = {
 const catalog: Product[] = [
   {
     id: "dunksb",
+    brand: "Nike",
     name: "Nike SB Dunk Low",
     word: "SB Dunk",
     category: "Skate",
     summary: "Verde, marrom e grafismos coloridos",
     description: "Cadarço verde, costura laranja e um desenho diferente em cada lado.",
     price: 1299.9,
-    favorite: true,
+    favorite: 1,
     model: "/models/dunksb.glb",
     image: "/images/renders/dunksb.webp",
     ground: "#9dbb6d",
@@ -65,6 +67,7 @@ const catalog: Product[] = [
   },
   {
     id: "jordan1",
+    brand: "Nike",
     name: "Air Jordan 1 High",
     word: "Jordan",
     category: "Lifestyle",
@@ -72,7 +75,7 @@ const catalog: Product[] = [
     summary: "Vinho, branco e preto",
     description: "Cano alto com jeito de tênis guardado desde 1985.",
     price: 1399.9,
-    favorite: true,
+    favorite: 2,
     model: "/models/jordan1.glb",
     image: "/images/renders/jordan1.webp",
     ground: "#e5695e",
@@ -96,13 +99,14 @@ const catalog: Product[] = [
   },
   {
     id: "presto",
+    brand: "Nike",
     name: "Nike React Presto",
     word: "Presto",
     category: "Corrida",
     summary: "Preto e roxo com detalhes amarelos",
     description: "Cabedal que veste como meia e entressola com recortes rosa e verde-água.",
     price: 849.9,
-    favorite: true,
+    favorite: 4,
     model: "/models/presto.glb",
     image: "/images/renders/presto.webp",
     ground: "#f0c53c",
@@ -123,13 +127,14 @@ const catalog: Product[] = [
   },
   {
     id: "lebron9",
+    brand: "Nike",
     name: "LeBron 9 P.S. Elite",
     word: "LeBron",
     category: "Basquete",
     summary: "Cinza, rosa e verde-água",
     description: "Cano alto para quadra, com cadarço rosa e sola translúcida.",
     price: 1799.9,
-    favorite: true,
+    favorite: 5,
     model: "/models/lebron9.glb",
     image: "/images/renders/lebron9.webp",
     ground: "#54c1b5",
@@ -147,6 +152,7 @@ const catalog: Product[] = [
   },
   {
     id: "airforce",
+    brand: "Nike",
     name: "Nike Air Force 1",
     word: "Force 1",
     category: "Lifestyle",
@@ -154,7 +160,7 @@ const catalog: Product[] = [
     summary: "Camuflado cinza com verde-limão",
     description: "O clássico de sola grossa, com palmilha verde-limão.",
     price: 899.9,
-    favorite: true,
+    favorite: 6,
     model: "/models/airforce.glb",
     image: "/images/renders/airforce.webp",
     ground: "#b3d743",
@@ -178,6 +184,7 @@ const catalog: Product[] = [
   },
   {
     id: "dunkverde",
+    brand: "Nike",
     name: "Nike Dunk Low",
     word: "Dunk",
     category: "Lifestyle",
@@ -185,7 +192,7 @@ const catalog: Product[] = [
     summary: "Verde-claro, marrom e laranja",
     description: "Cano baixo com swoosh e cadarço laranja.",
     price: 999.9,
-    favorite: true,
+    favorite: 7,
     model: "/models/dunkverde.glb",
     image: "/images/renders/dunkverde.webp",
     ground: "#f2943a",
@@ -206,13 +213,14 @@ const catalog: Product[] = [
   },
   {
     id: "pegasustrail",
+    brand: "Nike",
     name: "Nike Pegasus Trail",
     word: "Trail",
     category: "Trilha",
     summary: "Azul-ardósia, laranja e vermelho",
     description: "Feito para terra e chuva, com sola vermelha cheia de garras.",
     price: 1099.9,
-    favorite: true,
+    favorite: 9,
     model: "/models/pegasustrail.glb",
     image: "/images/renders/pegasustrail.webp",
     ground: "#8dabc8",
@@ -230,13 +238,13 @@ const catalog: Product[] = [
   },
   {
     id: "pegasus36",
+    brand: "Nike",
     name: "Nike Air Zoom Pegasus 36",
     word: "Pegasus",
     category: "Corrida",
     summary: "Cinza mescla com sola coral",
     description: "Malha leve para o treino de todo dia.",
     price: 799.9,
-    favorite: true,
     model: "/models/pegasus36.glb",
     image: "/images/renders/pegasus36.webp",
     ground: "#f09a80",
@@ -257,6 +265,7 @@ const catalog: Product[] = [
   },
   {
     id: "airmax95",
+    brand: "Nike",
     name: "Nike Air Max 95",
     word: "Max 95",
     category: "Lifestyle",
@@ -264,7 +273,7 @@ const catalog: Product[] = [
     summary: "Estampa animal com cadarço vermelho",
     description: "Camadas de estampas diferentes sobre as bolhas de ar aparentes.",
     price: 1499.9,
-    favorite: true,
+    favorite: 10,
     model: "/models/airmax95.glb",
     image: "/images/renders/airmax95.webp",
     ground: "#dbb67c",
@@ -280,9 +289,71 @@ const catalog: Product[] = [
       url: "https://sketchfab.com/3d-models/nike-air-max-95-animal-638fc15fedce42c2ac85f1feed724eb0",
     },
   },
+  {
+    id: "oldskool",
+    brand: "Vans",
+    name: "Vans Old Skool",
+    word: "Old Skool",
+    category: "Skate",
+    color: "Azul e marinho",
+    summary: "Azul e marinho com faixa branca",
+    description: "Lona azul, camurça marinho e a faixa que todo mundo reconhece.",
+    price: 499.9,
+    favorite: 8,
+    model: "/models/oldskool.glb",
+    image: "/images/renders/oldskool.webp",
+    ground: "#f2b54a",
+    details: {
+      upper: {
+        title: "A faixa lateral",
+        text: "Branca, ela cruza a lona azul até a biqueira de camurça marinho.",
+      },
+      inside: { title: "Cano baixo", text: "Colarinho acolchoado em azul e cadarço branco até o topo." },
+      heel: {
+        title: "Selo vermelho",
+        text: "A etiqueta da Vans fica na borracha branca, atrás do calcanhar.",
+      },
+      sole: {
+        title: "Sola waffle",
+        text: "Losangos e círculos de borracha marrom, para firmar o pé na prancha.",
+      },
+    },
+    credit: {
+      title: "Unused Blue Vans Shoe",
+      author: "Lassi Kaukonen",
+      url: "https://sketchfab.com/3d-models/unused-blue-vans-shoe-96baa4684df7415ba8ba87d39bd1c2ee",
+    },
+  },
+  {
+    id: "slipon",
+    brand: "Vans",
+    name: "Vans Slip-On",
+    word: "Slip-On",
+    category: "Lifestyle",
+    summary: "Xadrez preto e branco, sem cadarço",
+    description: "É só calçar e sair. O xadrez cobre a frente e volta no calcanhar.",
+    price: 449.9,
+    model: "/models/slipon.glb",
+    image: "/images/renders/slipon.webp",
+    ground: "#e2685c",
+    details: {
+      upper: { title: "Xadrez na frente", text: "Quadrados pretos e creme, do peito do pé até a biqueira." },
+      inside: { title: "Sem cadarço", text: "O elástico dos lados abre para o pé entrar e depois segura." },
+      heel: { title: "Xadrez atrás", text: "O desenho volta no calcanhar, acima do selo vermelho da Vans." },
+      sole: { title: "Borracha caramelo", text: "Desenho waffle raso, do calcanhar à ponta." },
+    },
+    credit: {
+      title: "VANS",
+      author: "PlatonDebik",
+      url: "https://sketchfab.com/3d-models/vans-313d09bb6e114e2191ef31a7966c5a24",
+    },
+  },
 ];
 
-type Colorway = Pick<Product, "id" | "summary" | "description" | "price" | "ground" | "details"> & {
+type Colorway = Pick<
+  Product,
+  "id" | "favorite" | "summary" | "description" | "price" | "ground" | "details"
+> & {
   color: string;
 };
 
@@ -692,12 +763,106 @@ const maxColors: Colorway[] = [
   },
 ];
 
+/** Outras cores do Old Skool: a mesma forma 3D do modelo azul, com a pintura refeita. */
+const skoolColors: Colorway[] = [
+  {
+    id: "oldskoolpreto",
+    color: "Preto e branco",
+    summary: "Preto com faixa branca",
+    description: "O clássico da Vans. Combina com tudo e nunca sai de cena.",
+    price: 499.9,
+    favorite: 3,
+    ground: "#8cc0e0",
+    details: {
+      upper: {
+        title: "A faixa branca",
+        text: "Ela corta a lona preta, com a costura clara marcando cada painel.",
+      },
+      inside: { title: "Cano baixo", text: "Colarinho preto acolchoado e cadarço branco até o topo." },
+      heel: {
+        title: "Selo vermelho",
+        text: "A única cor viva do tênis fica na borracha, atrás do calcanhar.",
+      },
+      sole: {
+        title: "Sola caramelo",
+        text: "Losangos e círculos de borracha, com a entressola branca em volta.",
+      },
+    },
+  },
+  {
+    id: "oldskoolxadrez",
+    color: "Xadrez",
+    summary: "Xadrez preto e creme com cinza-claro",
+    description: "O xadrez da Vans na lateral, com a camurça clara em volta.",
+    price: 499.9,
+    ground: "#7db59a",
+    details: {
+      upper: {
+        title: "Xadrez na lona",
+        text: "Quadrados pretos e creme, com a faixa branca passando por cima.",
+      },
+      inside: { title: "Língua creme", text: "O tom claro do xadrez volta na língua e no forro." },
+      heel: {
+        title: "Xadrez no alto",
+        text: "O desenho dá a volta no colarinho, acima da camurça cinza-clara.",
+      },
+      sole: { title: "Sola caramelo", text: "Borracha clara com losangos e círculos, do calcanhar à ponta." },
+    },
+  },
+  {
+    id: "oldskoolbranco",
+    color: "Todo branco",
+    summary: "Branco da faixa à sola",
+    description: "Sem contraste nenhum: quem desenha o tênis é a costura.",
+    price: 499.9,
+    ground: "#e58fa6",
+    details: {
+      upper: { title: "Branco no branco", text: "A faixa lateral aparece só pelo contorno." },
+      inside: { title: "Claro por dentro", text: "Cadarço, língua e forro seguem a mesma cor." },
+      heel: { title: "Selo discreto", text: "Até a etiqueta da Vans perde o vermelho e fica branca." },
+      sole: { title: "Sola clara", text: "Losangos e círculos em um tom logo abaixo do branco." },
+    },
+  },
+  {
+    id: "oldskooltodopreto",
+    color: "Todo preto",
+    summary: "Preto da faixa à sola",
+    description: "Tudo preto, até a borracha. Só o selo do calcanhar escapa.",
+    price: 499.9,
+    ground: "#b7a2e0",
+    details: {
+      upper: { title: "Preto no preto", text: "A faixa lateral muda só um pouco de tom." },
+      inside: { title: "Cadarço preto", text: "Ele some na língua, com o forro escuro por dentro." },
+      heel: { title: "Selo vermelho", text: "O único ponto de cor, sobre a borracha preta." },
+      sole: { title: "Sola preta", text: "Os losangos e círculos de sempre, agora escuros." },
+    },
+  },
+  {
+    id: "oldskoolcinza",
+    color: "Preto e cinza",
+    summary: "Cinza com painéis pretos",
+    description: "O cinza na lona deixa o clássico um pouco mais leve.",
+    price: 499.9,
+    ground: "#e98b5b",
+    details: {
+      upper: {
+        title: "Lona cinza",
+        text: "Entre a biqueira e o calcanhar pretos, com a faixa branca no meio.",
+      },
+      inside: { title: "Colarinho cinza", text: "Acolchoado, com forro escuro e cadarço branco." },
+      heel: { title: "Calcanhar preto", text: "A camurça escura desce até o selo vermelho da Vans." },
+      sole: { title: "Sola marrom", text: "Borracha escura, com a entressola branca em volta." },
+    },
+  },
+];
+
 /** Cada cor herda do modelo original a forma, o uso e o crédito. */
 const repaint = (baseId: string, name: string, colors: Colorway[]): Product[] => {
-  const { word, category, credit } = catalog.find(({ id }) => id === baseId)!;
+  const { brand, word, category, credit } = catalog.find(({ id }) => id === baseId)!;
   return colors.map((item) => ({
     ...item,
     base: baseId,
+    brand,
     name: `${name} ${item.color}`,
     word,
     category,
@@ -711,9 +876,12 @@ catalog.push(
   ...repaint("jordan1", "Air Jordan 1 High", jordanColors),
   ...repaint("airforce", "Nike Air Force 1", forceColors),
   ...repaint("airmax95", "Nike Air Max 95", maxColors),
+  ...repaint("oldskool", "Vans Old Skool", skoolColors),
 );
 
-export const favorites = catalog.filter((product) => product.favorite);
+export const favorites = catalog
+  .filter((product) => product.favorite)
+  .sort((a, b) => a.favorite! - b.favorite!);
 
 /** Todos os tênis, com os favoritos primeiro: assim o índice é o mesmo no arco e na loja. */
 export const products = [...favorites, ...catalog.filter((product) => !product.favorite)];
@@ -722,7 +890,7 @@ const modelOf = ({ id, base }: Product) => base ?? id;
 
 export const sameModel = (a: Product, b: Product) => modelOf(a) === modelOf(b);
 
-/** Todas as cores do modelo, com a original em primeiro. */
+/** Todas as cores do modelo, com as favoritas da casa em primeiro. */
 export const colorsOf = (product: Product) => products.filter((item) => sameModel(item, product));
 
 /** O próximo modelo da loja, pulando as outras cores do atual. */
@@ -733,6 +901,9 @@ export function nextModel(product: Product) {
 
 /** Cores do Dunk Low, com a que está no arco em primeiro. */
 export const dunks = products.filter((product) => modelOf(product) === "dunkverde");
+
+/** Marcas da loja, de A a Z. */
+export const brands = [...new Set(products.map((product) => product.brand))].sort();
 
 export const sizes = [37, 38, 39, 40, 41, 42, 43];
 
